@@ -1,0 +1,618 @@
+/* ─── MAQUEIROS PAGE PREMIUM ────────────────────────────────────────── */
+.mc-maqueiros-section {
+  padding: 0 var(--mc-page-x) 32px;
+}
+
+/* ─── PROGRESS PANEL ────────────────────────────────────────────────── */
+.mc-maqueiros-panel {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.mc-maqueiros-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.mc-maqueiros-header-left h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  letter-spacing: -0.02em;
+}
+
+.mc-maqueiros-header-left p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mc-muted);
+}
+
+.mc-maqueiros-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mc-maqueiros-month-input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--mc-surface);
+  color: var(--mc-navy);
+  cursor: pointer;
+}
+
+.mc-maqueiros-month-input:focus {
+  border-color: var(--mc-cyan);
+  outline: none;
+}
+
+.mc-maqueiros-btn {
+  height: 38px !important;
+  padding: 0 14px !important;
+  border: 1px solid var(--mc-border) !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-family: 'Outfit', sans-serif !important;
+  background: var(--mc-surface) !important;
+  color: var(--mc-navy) !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.mc-maqueiros-btn:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.mc-maqueiros-btn.primary {
+  background: var(--mc-cyan) !important;
+  border-color: var(--mc-cyan) !important;
+  color: white !important;
+}
+
+.mc-maqueiros-btn.primary:hover {
+  background: #0095B0 !important;
+  border-color: #0095B0 !important;
+}
+
+/* ─── KPI ROW ───────────────────────────────────────────────────────── */
+.mc-maqueiros-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.mc-maqueiros-kpi {
+  background: rgba(241,249,251,0.5);
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.mc-maqueiros-kpi-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.mc-maqueiros-kpi-value {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mc-navy);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.mc-maqueiros-kpi-helper {
+  display: block;
+  font-size: 12px;
+  color: var(--mc-muted);
+  margin-top: 4px;
+}
+
+/* ─── BEST PERFORMER ────────────────────────────────────────────────── */
+.mc-maqueiros-highlight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(1,168,198,0.06), rgba(20,201,204,0.08));
+  border: 1px solid rgba(1,168,198,0.2);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.mc-maqueiros-highlight-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1,168,198,0.1);
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.mc-maqueiros-highlight-info {
+  flex: 1;
+}
+
+.mc-maqueiros-highlight-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.mc-maqueiros-highlight-info small {
+  display: block;
+  font-size: 13px;
+  color: var(--mc-muted);
+  margin-top: 2px;
+}
+
+/* ─── PROGRESS GRID ─────────────────────────────────────────────────── */
+.mc-maqueiros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+/* ─── MAQUEIRO CARD ─────────────────────────────────────────────────── */
+.mc-maqueiro-card {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mc-maqueiro-card:hover {
+  border-color: rgba(1,168,198,0.4);
+  box-shadow: 0 2px 8px rgba(10,38,73,0.04);
+  transform: translateY(-1px);
+}
+
+.mc-maqueiro-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mc-maqueiro-card-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1,168,198,0.1);
+  color: var(--mc-cyan);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mc-maqueiro-card-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-maqueiro-card-name strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-maqueiro-card-name small {
+  display: block;
+  font-size: 12px;
+  color: var(--mc-muted);
+}
+
+.mc-maqueiro-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.mc-maqueiro-stat {
+  text-align: center;
+}
+
+.mc-maqueiro-stat-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mc-navy);
+  letter-spacing: -0.02em;
+}
+
+.mc-maqueiro-stat-label {
+  display: block;
+  font-size: 10px;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.mc-maqueiro-stat-bar {
+  height: 4px;
+  background: rgba(1,168,198,0.1);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.mc-maqueiro-stat-bar-fill {
+  height: 100%;
+  background: var(--mc-cyan);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ─── HISTORY PANEL ─────────────────────────────────────────────────── */
+.mc-maqueiros-history {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.mc-maqueiros-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mc-maqueiros-history-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+/* ─── TEAM TABLE ────────────────────────────────────────────────────── */
+.mc-maqueiros-table-panel {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.mc-maqueiros-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.mc-maqueiros-table-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-maqueiros-table {
+  overflow-x: auto;
+}
+
+.mc-maqueiros-table-head {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(241,249,251,0.5);
+  border-bottom: 1px solid var(--mc-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mc-maqueiros-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--mc-border);
+  align-items: center;
+  font-size: 13px;
+  color: var(--mc-navy);
+  transition: background 0.15s ease;
+}
+
+.mc-maqueiros-table-row:last-child {
+  border-bottom: none;
+}
+
+.mc-maqueiros-table-row:hover {
+  background: rgba(241,249,251,0.3);
+}
+
+.mc-maqueiros-table-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mc-maqueiros-table-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1,168,198,0.1);
+  color: var(--mc-cyan);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.mc-maqueiros-table-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.mc-maqueiros-table-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--mc-muted);
+}
+
+.mc-maqueiros-sector-action {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.mc-maqueiros-sector-select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--mc-border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--mc-surface);
+  color: var(--mc-navy);
+  cursor: pointer;
+}
+
+.mc-maqueiros-sector-select:focus {
+  border-color: var(--mc-cyan);
+  outline: none;
+}
+
+.mc-maqueiros-save-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background: var(--mc-surface);
+  color: var(--mc-navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mc-maqueiros-save-btn:hover {
+  border-color: var(--mc-cyan);
+  color: var(--mc-cyan);
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .mc-maqueiros-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mc-maqueiros-table-head,
+  .mc-maqueiros-table-row {
+    grid-template-columns: 2fr 1.5fr 1fr 1.5fr;
+  }
+
+  .mc-maqueiros-table-head span:nth-child(4),
+  .mc-maqueiros-table-row > *:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .mc-maqueiros-header {
+    flex-direction: column;
+  }
+
+  .mc-maqueiros-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .mc-maqueiros-btn {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .mc-maqueiros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-maqueiros-table-head,
+  .mc-maqueiros-table-row {
+    grid-template-columns: 2fr 1fr 1.5fr;
+  }
+
+  .mc-maqueiros-table-head span:nth-child(2),
+  .mc-maqueiros-table-row > *:nth-child(2) {
+    display: none;
+  }
+
+  .mc-maqueiros-sector-action {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mc-maqueiros-sector-select {
+    width: 100%;
+  }
+
+  .mc-maqueiros-save-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .mc-maqueiros-section {
+    padding: 0 16px 24px;
+  }
+
+  .mc-maqueiros-panel {
+    padding: 18px;
+  }
+
+  .mc-maqueiros-actions {
+    flex-direction: column;
+  }
+
+  .mc-maqueiros-btn {
+    width: 100%;
+  }
+
+  .mc-maqueiros-kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-maqueiros-highlight {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mc-maqueiros-table-head,
+  .mc-maqueiros-table-row {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+  }
+
+  .mc-maqueiros-table-head span:nth-child(3),
+  .mc-maqueiros-table-row > *:nth-child(3) {
+    display: none;
+  }
+
+  .mc-maqueiros-history-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
+
+/* ─── MAQUEIROS PAGINATION ──────────────────────────────────────────── */
+.mc-maqueiros-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--mc-border);
+}
+
+.mc-map-page-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-surface);
+  color: var(--mc-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.mc-map-page-btn:hover:not(:disabled) {
+  border-color: var(--mc-cyan);
+  color: var(--mc-cyan);
+}
+
+.mc-map-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mc-map-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mc-map-page-num {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mc-soft);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mc-map-page-num:hover {
+  background: rgba(1,168,198,0.08);
+  color: var(--mc-navy);
+}
+
+.mc-map-page-num.active {
+  background: var(--mc-cyan);
+  color: white;
+  font-weight: 600;
+}
+
+.mc-map-page-dots {
+  width: 24px;
+  text-align: center;
+  color: var(--mc-muted);
+  font-size: 12px;
+}

@@ -626,6 +626,237 @@
   color: var(--mc-muted) !important;
 }
 
+/* ─── CALLS FILTERS ─────────────────────────────────────────────────── */
+.coord-shell--dark .mc-calls-filters-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-calls-search {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-search::placeholder {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-calls-search:focus {
+  background: var(--mc-surface) !important;
+}
+
+.coord-shell--dark .mc-calls-clear-btn {
+  border-color: rgba(34,211,238,0.3) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-calls-clear-btn:hover {
+  background: rgba(34,211,238,0.1) !important;
+  border-color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-calls-filter-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-calls-select {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-list-header {
+  border-bottom-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-calls-view-all {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-calls-view-all:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+/* ─── MAQUEIROS PAGE ────────────────────────────────────────────────── */
+.coord-shell--dark .mc-maqueiros-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-header-left h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-header-left p {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-month-input {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-btn {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-btn:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-btn.primary {
+  background: var(--mc-cyan) !important;
+  border-color: var(--mc-cyan) !important;
+  color: #0a1118 !important;
+}
+
+.coord-shell--dark .mc-maqueiros-kpi {
+  background: rgba(34,211,238,0.04) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-kpi-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-kpi-value {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-kpi-helper {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-highlight {
+  background: linear-gradient(135deg, rgba(34,211,238,0.06), rgba(6,182,212,0.08)) !important;
+  border-color: rgba(34,211,238,0.2) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-highlight-icon {
+  background: rgba(34,211,238,0.12) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-highlight-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-highlight-info small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-card {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-card:hover {
+  border-color: rgba(34,211,238,0.3) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-card-avatar {
+  background: rgba(34,211,238,0.12) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-card-name strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-card-name small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-stat-value {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-stat-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-stat-bar {
+  background: rgba(34,211,238,0.1) !important;
+}
+
+.coord-shell--dark .mc-maqueiro-stat-bar-fill {
+  background: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-history {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-history-header h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-header {
+  border-bottom-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-header h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-head {
+  background: rgba(34,211,238,0.04) !important;
+  border-bottom-color: var(--mc-border) !important;
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-row {
+  border-bottom-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-row:hover {
+  background: rgba(34,211,238,0.04) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-avatar {
+  background: rgba(34,211,238,0.12) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-table-info small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-sector-select {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-save-btn {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-maqueiros-save-btn:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
 /* ─── SECTOR MAP CARDS ──────────────────────────────────────────────── */
 .coord-shell--dark .mc-map-stat {
   background: var(--mc-surface) !important;

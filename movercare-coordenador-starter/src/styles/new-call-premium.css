@@ -27,7 +27,7 @@
 
 .mc-new-call-header h2 {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--mc-navy);
@@ -82,7 +82,7 @@
   color: var(--mc-navy);
   background: var(--mc-surface);
   transition: all 0.15s ease;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
 .mc-new-call-input:focus,
@@ -270,7 +270,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
 }
 
 .mc-new-call-btn-secondary {

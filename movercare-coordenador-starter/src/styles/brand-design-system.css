@@ -10,18 +10,22 @@
  */
 
 /* ─── FONT ──────────────────────────────────────────────────────────── */
-@import url('https://fonts.bunny.net/css?family=dm-serif-display:400,400i&display=swap');
+@import url('https://fonts.bunny.net/css?family=dm-serif-display:400,400i|outfit:400,500,600,700,800&display=swap');
 
 /* ─── TOKENS — espelha a landing page ──────────────────────────────── */
 :root {
+  /* Fonts — mesmas variaveis da landing */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
   /* Palette */
   --mc-bg:         #F1F9FB;
   --mc-surface:    #FFFFFF;
   --mc-navy:       #0A2649;
   --mc-cyan:       #01A8C6;
-  --mc-cyan-h:     #0095B0;
-  --mc-glow:       rgba(1,168,198,0.1);
-  --mc-border:     #E2E8F0;
+  --mc-cyan-h:     #00b8d9;   /* alinhado com landing --accent-light */
+  --mc-glow:       rgba(1,168,198,0.12);  /* alinhado com landing --accent-glow */
+  --mc-border:     #e5edf3;   /* alinhado com landing */
   --mc-soft:       #4A6B84;   /* WCAG AA: 4.6:1 em branco */
   --mc-muted:      #8FA8B8;   /* usar só em texto decorativo/meta */
 
@@ -31,12 +35,14 @@
   --mc-r-md:   12px;
   --mc-r-lg:   16px;   /* landing --radius */
   --mc-r-xl:   20px;   /* adaptado para cards de app */
+  --mc-r-2xl:  24px;   /* landing --radius-lg */
   --mc-r-pill: 9999px;
 
   /* Shadows — tintadas em navy (landing usa rgba(10,38,73,...)) */
   --mc-shadow-xs: 0 1px 3px rgba(10,38,73,0.04);
   --mc-shadow-sm: 0 2px 12px rgba(10,38,73,0.06);
   --mc-shadow-md: 0 6px 28px rgba(10,38,73,0.09);
+  --mc-shadow-lg: 0 24px 60px rgba(10,38,73,0.12);  /* novo */
 
   /* Spacing scale — mesmo ritmo da landing */
   --mc-gap-xs:  8px;
@@ -58,7 +64,7 @@
 body {
   background: var(--mc-bg) !important;
   color: var(--mc-navy) !important;
-  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--font-body) !important;
   -webkit-font-smoothing: antialiased !important;
 }
 
@@ -92,7 +98,7 @@ body {
   border-radius: var(--mc-r-md) !important;
   height: 44px !important;
   padding: 0 14px !important;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   color: var(--mc-soft) !important;
@@ -148,7 +154,7 @@ body {
 }
 
 .mc-header-title {
-  font-family: 'Outfit', sans-serif !important;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
   font-size: clamp(22px, 2.5vw, 28px) !important;
   font-weight: 700 !important;
   letter-spacing: -0.03em !important;
@@ -495,7 +501,7 @@ button[type="submit"]:not(.light-button):not(.filter-button) {
   border-radius: var(--mc-r-pill) !important;
   background: var(--mc-cyan) !important;
   color: #FFFFFF !important;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
   font-weight: 600 !important;
   box-shadow: 0 4px 14px rgba(1,168,198,0.28) !important;
   transition: transform var(--mc-dur) var(--mc-ease),
@@ -517,7 +523,7 @@ button[type="submit"]:not(.light-button):not(.filter-button):hover {
   background: var(--mc-surface) !important;
   color: var(--mc-navy) !important;
   border: 1.5px solid var(--mc-border) !important;
-  font-family: 'Outfit', sans-serif !important;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif !important;
   font-weight: 600 !important;
   transition: border-color var(--mc-dur) var(--mc-ease),
               background var(--mc-dur) var(--mc-ease) !important;

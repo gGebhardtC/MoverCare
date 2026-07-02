@@ -3,7 +3,7 @@
 
 
 :root {
-  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   color: #0A2649;
   background: #F1F9FB;
 }
@@ -14,7 +14,7 @@
 
 body {
   margin: 0;
-  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   background: #F1F9FB;
 }
@@ -3655,8 +3655,20 @@ button {
 
 .coord-shell--collapsed .sidebar-bottom strong,
 .coord-shell--collapsed .coord-theme-button,
-.coord-shell--collapsed .logout-button {
+.coord-shell--collapsed .logout-button,
+.coord-shell--collapsed .sidebar-logout-btn span {
   display: none !important;
+}
+
+.coord-shell--collapsed .sidebar-logout-btn {
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+
+.coord-shell--collapsed .sidebar-logout-btn svg {
+  margin: 0 !important;
 }
 
 .coord-shell .watermark-cross {

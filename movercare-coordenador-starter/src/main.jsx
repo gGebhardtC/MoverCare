@@ -13,6 +13,7 @@ import './styles/calls-page-premium.css'
 import './styles/call-card-premium.css'
 import './styles/new-call-premium.css'
 import './styles/sector-map-premium.css'
+import './styles/maqueiros-premium.css'
 import './styles/sidebar-logout.css'
 import './styles/dark-mode-complete.css'
 import './styles/logout-v35.css'
@@ -29,7 +30,6 @@ import {
   ClipboardList,
   ClipboardPlus,
   Clock3,
-  FileClock,
   Filter,
   Home,
   LogOut,
@@ -52,7 +52,6 @@ const PAGES = [
   { id: 'calls', label: 'Chamados', mark: <ClipboardList size={24} /> },
   { id: 'newcall', label: 'Novo Chamado', mark: <SquarePlus size={24} /> },
   { id: 'maqueiros', label: 'Maqueiros', mark: <Accessibility size={24} /> },
-  { id: 'schedule', label: 'Escala', mark: <FileClock size={24} /> },
   { id: 'employees', label: 'Funcionários', mark: <UsersRound size={24} /> },
   { id: 'map', label: 'Mapa', mark: <LocateFixed size={24} /> },
   { id: 'sectors', label: 'Setores', mark: <Building2 size={24} /> },
@@ -1172,11 +1171,19 @@ function buildHourlyPeaks(calls) {
 }
 
 function CoordinatorAlertPanel({ alerts, onNavigate }) {
+  const [alertPage, setAlertPage] = useState(1)
+  const alertsPerPage = 6
+  const alertTotalPages = Math.ceil(alerts.length / alertsPerPage)
+  const paginatedAlerts = alerts.slice(
+    (alertPage - 1) * alertsPerPage,
+    alertPage * alertsPerPage
+  )
+
   return (
     <section className="panel coord-alert-panel">
       <div className="coord-panel-head compact">
         <div>
-          <span className="section-kicker">Inteligência operacional</span>
+          <span className="section-kicker">Inteligencia operacional</span>
           <h2>Alertas do coordenador</h2>
         </div>
         <span className="count-badge">{alerts.length}</span>
@@ -1184,7 +1191,7 @@ function CoordinatorAlertPanel({ alerts, onNavigate }) {
 
       <div className="coord-alert-list">
         {alerts.length === 0 && <div className="empty-side">Nenhum alerta importante agora.</div>}
-        {alerts.slice(0, 6).map(alert => (
+        {paginatedAlerts.map(alert => (
           <article key={alert.id} className={`coord-alert-item ${alert.tone}`}>
             <span className="coord-alert-dot" />
             <div>
@@ -1196,6 +1203,30 @@ function CoordinatorAlertPanel({ alerts, onNavigate }) {
         ))}
       </div>
 
+      {alertTotalPages > 1 && (
+        <div className="mc-map-pagination" style={{ padding: '12px 16px', borderTop: '1px solid var(--mc-border)' }}>
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setAlertPage(p => Math.max(1, p - 1))}
+            disabled={alertPage === 1}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span style={{ fontSize: '12px', color: 'var(--mc-muted)' }}>{alertPage}/{alertTotalPages}</span>
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setAlertPage(p => Math.min(alertTotalPages, p + 1))}
+            disabled={alertPage === alertTotalPages}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      )}
+
       <button className="full-link" onClick={() => onNavigate('calls')}>Abrir fila de chamados</button>
     </section>
   )
@@ -1203,20 +1234,27 @@ function CoordinatorAlertPanel({ alerts, onNavigate }) {
 
 function UnassignedCallsPanel({ calls, maqueiros, selectedMaqueiroByCall, setSelectedMaqueiroByCall, reassignCall, loading, onNavigate }) {
   const availableMaqueiros = maqueiros.filter(m => m.status === 'DISPONIVEL')
+  const [unassignedPage, setUnassignedPage] = useState(1)
+  const unassignedPerPage = 4
+  const unassignedTotalPages = Math.ceil(calls.length / unassignedPerPage)
+  const paginatedUnassigned = calls.slice(
+    (unassignedPage - 1) * unassignedPerPage,
+    unassignedPage * unassignedPerPage
+  )
 
   return (
     <section className="panel coord-unassigned-panel">
       <div className="coord-panel-head compact">
         <div>
-          <span className="section-kicker">Ação rápida</span>
-          <h2>Chamados sem responsável</h2>
+          <span className="section-kicker">Acao rapida</span>
+          <h2>Chamados sem responsavel</h2>
         </div>
         <span className="count-badge">{calls.length}</span>
       </div>
 
       <div className="unassigned-list">
-        {calls.length === 0 && <div className="empty-side">Nenhum chamado aguardando atribuição.</div>}
-        {calls.slice(0, 4).map(call => (
+        {calls.length === 0 && <div className="empty-side">Nenhum chamado aguardando atribuicao.</div>}
+        {paginatedUnassigned.map(call => (
           <article key={call.id} className="unassigned-item">
             <div>
               <strong>#{call.number}</strong>
@@ -1228,7 +1266,7 @@ function UnassignedCallsPanel({ calls, maqueiros, selectedMaqueiroByCall, setSel
                 value={selectedMaqueiroByCall[call.id] || ''}
                 onChange={(event) => setSelectedMaqueiroByCall(prev => ({ ...prev, [call.id]: event.target.value }))}
               >
-                <option value="">{availableMaqueiros.length === 0 ? 'Sem maqueiro disponível' : 'Selecionar'}</option>
+                <option value="">{availableMaqueiros.length === 0 ? 'Sem maqueiro disponivel' : 'Selecionar'}</option>
                 {availableMaqueiros.map(maqueiro => (
                   <option key={maqueiro.id} value={maqueiro.id}>{getMaqueiroName(maqueiro)}</option>
                 ))}
@@ -1241,6 +1279,30 @@ function UnassignedCallsPanel({ calls, maqueiros, selectedMaqueiroByCall, setSel
           </article>
         ))}
       </div>
+
+      {unassignedTotalPages > 1 && (
+        <div className="mc-map-pagination" style={{ padding: '12px 16px', borderTop: '1px solid var(--mc-border)' }}>
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setUnassignedPage(p => Math.max(1, p - 1))}
+            disabled={unassignedPage === 1}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span style={{ fontSize: '12px', color: 'var(--mc-muted)' }}>{unassignedPage}/{unassignedTotalPages}</span>
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setUnassignedPage(p => Math.min(unassignedTotalPages, p + 1))}
+            disabled={unassignedPage === unassignedTotalPages}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      )}
 
       <button className="full-link" onClick={() => onNavigate('calls')}>Ver todos</button>
     </section>
@@ -2313,16 +2375,7 @@ function CallsPage({
 
       <section className="mc-calls-section">
         <div className="mc-calls-filters-panel">
-          <div className="mc-calls-filters-header">
-            <h2>Filtros</h2>
-            {hasFilters && (
-              <button className="mc-calls-clear-btn" onClick={clearFilters}>
-                Limpar
-              </button>
-            )}
-          </div>
-
-          <div className="mc-calls-filters-grid">
+          <div className="mc-calls-filters-row">
             <div className="mc-calls-search-wrapper">
               <svg className="mc-calls-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8" />
@@ -2332,36 +2385,56 @@ function CallsPage({
                 className="mc-calls-search"
                 value={searchTerm}
                 onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1) }}
-                placeholder="Buscar chamado, paciente, setor..."
+                placeholder="Buscar por numero, paciente ou setor..."
               />
             </div>
 
-            <select className="mc-calls-select" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1) }}>
-              {ALL_CALL_STATUSES.map(status => (
-                <option key={status} value={status}>{formatValue(status)}</option>
-              ))}
-            </select>
+            {hasFilters && (
+              <button className="mc-calls-clear-btn" onClick={clearFilters}>
+                Limpar filtros
+              </button>
+            )}
+          </div>
 
-            <select className="mc-calls-select" value={sectorFilter} onChange={(e) => { setSectorFilter(e.target.value); setCurrentPage(1) }}>
-              <option value="TODOS">Todos os setores</option>
-              {sectors.map(sector => (
-                <option key={sector.id} value={sector.id}>{sector.name}</option>
-              ))}
-            </select>
+          <div className="mc-calls-filters-tags">
+            <div className="mc-calls-filter-group">
+              <label className="mc-calls-filter-label">Status</label>
+              <select className="mc-calls-select" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1) }}>
+                {ALL_CALL_STATUSES.map(status => (
+                  <option key={status} value={status}>{formatValue(status)}</option>
+                ))}
+              </select>
+            </div>
 
-            <select className="mc-calls-select" value={priorityFilter} onChange={(e) => { setPriorityFilter(e.target.value); setCurrentPage(1) }}>
-              <option value="TODOS">Prioridade</option>
-              <option value="NORMAL">Normal</option>
-              <option value="URGENTE">Urgente</option>
-              <option value="CRITICO">Critico</option>
-            </select>
+            <div className="mc-calls-filter-group">
+              <label className="mc-calls-filter-label">Setor</label>
+              <select className="mc-calls-select" value={sectorFilter} onChange={(e) => { setSectorFilter(e.target.value); setCurrentPage(1) }}>
+                <option value="TODOS">Todos</option>
+                {sectors.map(sector => (
+                  <option key={sector.id} value={sector.id}>{sector.name}</option>
+                ))}
+              </select>
+            </div>
 
-            <select className="mc-calls-select" value={riskFilter} onChange={(e) => { setRiskFilter(e.target.value); setCurrentPage(1) }}>
-              <option value="TODOS">Risco</option>
-              <option value="BAIXO">Baixo</option>
-              <option value="MEDIO">Medio</option>
-              <option value="ALTO">Alto</option>
-            </select>
+            <div className="mc-calls-filter-group">
+              <label className="mc-calls-filter-label">Prioridade</label>
+              <select className="mc-calls-select" value={priorityFilter} onChange={(e) => { setPriorityFilter(e.target.value); setCurrentPage(1) }}>
+                <option value="TODOS">Todas</option>
+                <option value="NORMAL">Normal</option>
+                <option value="URGENTE">Urgente</option>
+                <option value="CRITICO">Critico</option>
+              </select>
+            </div>
+
+            <div className="mc-calls-filter-group">
+              <label className="mc-calls-filter-label">Risco</label>
+              <select className="mc-calls-select" value={riskFilter} onChange={(e) => { setRiskFilter(e.target.value); setCurrentPage(1) }}>
+                <option value="TODOS">Todos</option>
+                <option value="BAIXO">Baixo</option>
+                <option value="MEDIO">Medio</option>
+                <option value="ALTO">Alto</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -2727,6 +2800,9 @@ function MaqueirosPage({ maqueiros, sectors, calls, profile, refreshData, loadin
   const selectedMonthLabel = getMonthLabel(selectedMonth)
   const [selectedSectorByMaqueiro, setSelectedSectorByMaqueiro] = useState({})
   const activeSectors = useMemo(() => sectors.filter(sector => sector.active !== false), [sectors])
+  const [teamCurrentPage, setTeamCurrentPage] = useState(1)
+  const teamItemsPerPage = 8
+  const [progressCurrentPage, setProgressCurrentPage] = useState(1)
 
   async function updateMaqueiroCurrentSector(maqueiro) {
     const sectorId = selectedSectorByMaqueiro[maqueiro.id] || maqueiro.current_sector_id || maqueiro.sector_id
@@ -2957,171 +3033,340 @@ function MaqueirosPage({ maqueiros, sectors, calls, profile, refreshData, loadin
     <>
       <PageHeader
         title="Maqueiros"
-        subtitle="Acompanhe status, produtividade mensal, tempo de transporte e evolução da equipe"
+        subtitle="Acompanhe status, produtividade e desempenho da equipe"
         profile={profile}
         right={<button onClick={refreshData} disabled={loading}>Atualizar</button>}
       />
 
-      <section className="panel maqueiro-progress-panel maqueiro-report-area">
-        <div className="maqueiro-progress-title">
-          <div>
-            <span className="section-kicker">Desempenho mensal</span>
-            <h2>Progresso dos maqueiros</h2>
-            <p>Resumo de {selectedMonthLabel} com quantidade de transportes, tempo médio, atrasos e últimos atendimentos.</p>
-          </div>
+      <section className="mc-maqueiros-section">
+        <div className="mc-maqueiros-panel">
+          <div className="mc-maqueiros-header">
+            <div className="mc-maqueiros-header-left">
+              <h2>Desempenho mensal</h2>
+              <p>Resumo de {selectedMonthLabel} com transportes, tempo medio e atrasos.</p>
+            </div>
 
-          <div className="maqueiro-report-actions no-pdf">
-            <label>
-              <span>Filtrar mês</span>
+            <div className="mc-maqueiros-actions no-pdf">
               <input
                 type="month"
+                className="mc-maqueiros-month-input"
                 value={selectedMonth}
                 onChange={(event) => {
                   setSelectedMonth(event.target.value || getCurrentMonthValue())
                   setHistoryMaqueiroId(null)
                 }}
               />
-            </label>
 
-            <button type="button" className="light-button" onClick={() => {
-              setSelectedMonth(getCurrentMonthValue())
-              setHistoryMaqueiroId(null)
-            }}>
-              Mês atual
-            </button>
+              <button type="button" className="mc-maqueiros-btn" onClick={() => {
+                setSelectedMonth(getCurrentMonthValue())
+                setHistoryMaqueiroId(null)
+              }}>
+                Mes atual
+              </button>
 
-            <button type="button" onClick={handleDownloadPdf}>
-              Gerar PDF
-            </button>
+              <button type="button" className="mc-maqueiros-btn primary" onClick={handleDownloadPdf}>
+                Gerar PDF
+              </button>
+            </div>
           </div>
 
-          <span className="month-badge pdf-only">{selectedMonthLabel}</span>
+          <div className="mc-maqueiros-kpi-row">
+            <div className="mc-maqueiros-kpi">
+              <span className="mc-maqueiros-kpi-label">Transportes</span>
+              <span className="mc-maqueiros-kpi-value">{totalTransports}</span>
+              <span className="mc-maqueiros-kpi-helper">{totalCompleted} concluidos</span>
+            </div>
+            <div className="mc-maqueiros-kpi">
+              <span className="mc-maqueiros-kpi-label">Tempo medio</span>
+              <span className="mc-maqueiros-kpi-value">{formatSeconds(avgTeamTransport)}</span>
+              <span className="mc-maqueiros-kpi-helper">media da equipe</span>
+            </div>
+            <div className="mc-maqueiros-kpi">
+              <span className="mc-maqueiros-kpi-label">Tempo total</span>
+              <span className="mc-maqueiros-kpi-value">{formatSeconds(totalOperationSeconds)}</span>
+              <span className="mc-maqueiros-kpi-helper">soma dos concluidos</span>
+            </div>
+            <div className="mc-maqueiros-kpi">
+              <span className="mc-maqueiros-kpi-label">Atrasos</span>
+              <span className="mc-maqueiros-kpi-value">{totalDelayed}</span>
+              <span className="mc-maqueiros-kpi-helper">SLA estourado</span>
+            </div>
+          </div>
+
+          {bestPerformer && (
+            <div className="mc-maqueiros-highlight">
+              <div className="mc-maqueiros-highlight-icon">★</div>
+              <div className="mc-maqueiros-highlight-info">
+                <strong>{getMaqueiroName(bestPerformer.maqueiro)}</strong>
+                <small>{bestPerformer.completed} transporte{bestPerformer.completed === 1 ? '' : 's'} concluido{bestPerformer.completed === 1 ? '' : 's'} • {bestPerformer.onTimePercent}% no prazo</small>
+              </div>
+            </div>
+          )}
+
+          <div className="mc-maqueiros-grid">
+            {progressList.length === 0 && <div className="mc-detail-empty">Nenhum maqueiro encontrado.</div>}
+
+            {(() => {
+              const progressPerPage = 6
+              const progressTotalPages = Math.ceil(progressList.length / progressPerPage)
+              const progressPaginated = progressList.slice(
+                (progressCurrentPage - 1) * progressPerPage,
+                progressCurrentPage * progressPerPage
+              )
+
+              return (
+                <>
+                  {progressPaginated.map(progress => (
+                    <div
+                      key={progress.maqueiro.id}
+                      className="mc-maqueiro-card"
+                      onClick={() => setHistoryMaqueiroId(progress.maqueiro.id)}
+                    >
+                      <div className="mc-maqueiro-card-header">
+                        <div className="mc-maqueiro-card-avatar">
+                          {String(progress.maqueiro.full_name || 'M').slice(0, 1).toUpperCase()}
+                        </div>
+                        <div className="mc-maqueiro-card-name">
+                          <strong>{getMaqueiroName(progress.maqueiro)}</strong>
+                          <small>{progress.maqueiro.current_sector_name || 'Sem setor'}</small>
+                        </div>
+                      </div>
+
+                      <div className="mc-maqueiro-card-stats">
+                        <div className="mc-maqueiro-stat">
+                          <span className="mc-maqueiro-stat-value">{progress.total}</span>
+                          <span className="mc-maqueiro-stat-label">Total</span>
+                        </div>
+                        <div className="mc-maqueiro-stat">
+                          <span className="mc-maqueiro-stat-value">{progress.completed}</span>
+                          <span className="mc-maqueiro-stat-label">Concluidos</span>
+                        </div>
+                        <div className="mc-maqueiro-stat">
+                          <span className="mc-maqueiro-stat-value">{progress.onTimePercent}%</span>
+                          <span className="mc-maqueiro-stat-label">No prazo</span>
+                          <div className="mc-maqueiro-stat-bar">
+                            <div className="mc-maqueiro-stat-bar-fill" style={{ width: `${progress.onTimePercent}%` }} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  {progressTotalPages > 1 && (
+                    <div className="mc-maqueiros-pagination" style={{ gridColumn: '1 / -1' }}>
+                      <button
+                        className="mc-map-page-btn"
+                        onClick={() => setProgressCurrentPage(p => Math.max(1, p - 1))}
+                        disabled={progressCurrentPage === 1}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="15 18 9 12 15 6" />
+                        </svg>
+                      </button>
+
+                      <div className="mc-map-page-numbers">
+                        {Array.from({ length: progressTotalPages }, (_, i) => i + 1).map(page => (
+                          <button
+                            key={page}
+                            className={`mc-map-page-num ${progressCurrentPage === page ? 'active' : ''}`}
+                            onClick={() => setProgressCurrentPage(page)}
+                          >
+                            {page}
+                          </button>
+                        ))}
+                      </div>
+
+                      <button
+                        className="mc-map-page-btn"
+                        onClick={() => setProgressCurrentPage(p => Math.min(progressTotalPages, p + 1))}
+                        disabled={progressCurrentPage === progressTotalPages}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </>
+              )
+            })()}
+          </div>
         </div>
 
-        <div className="maqueiro-progress-summary">
-          <ProgressKpi label="Transportes do período" value={totalTransports} helper={`${totalCompleted} concluídos`} />
-          <ProgressKpi label="Tempo médio transporte" value={formatSeconds(avgTeamTransport)} helper="média da equipe" />
-          <ProgressKpi label="Tempo total operacional" value={formatSeconds(totalOperationSeconds)} helper="soma dos concluídos" />
-          <ProgressKpi label="Atrasos no período" value={totalDelayed} helper="SLA estourado ou atrasado" />
-        </div>
+        {historyProgress && (
+          <div className="mc-maqueiros-history">
+            <div className="mc-maqueiros-history-header">
+              <h2>{getMaqueiroName(historyProgress.maqueiro)}</h2>
+              <button type="button" className="mc-maqueiros-btn" onClick={() => setHistoryMaqueiroId(null)}>Fechar</button>
+            </div>
 
-        {bestPerformer && (
-          <div className="maqueiro-progress-highlight">
-            <span>🏆 Destaque do período</span>
-            <strong>{getMaqueiroName(bestPerformer.maqueiro)}</strong>
-            <small>{bestPerformer.completed} transporte{bestPerformer.completed === 1 ? '' : 's'} concluído{bestPerformer.completed === 1 ? '' : 's'} • {bestPerformer.onTimePercent}% no prazo</small>
+            <div className="mc-maqueiros-kpi-row">
+              <div className="mc-maqueiros-kpi">
+                <span className="mc-maqueiros-kpi-label">Transportes</span>
+                <span className="mc-maqueiros-kpi-value">{historyProgress.total}</span>
+              </div>
+              <div className="mc-maqueiros-kpi">
+                <span className="mc-maqueiros-kpi-label">Concluidos</span>
+                <span className="mc-maqueiros-kpi-value">{historyProgress.completed}</span>
+              </div>
+              <div className="mc-maqueiros-kpi">
+                <span className="mc-maqueiros-kpi-label">Atrasos</span>
+                <span className="mc-maqueiros-kpi-value">{historyProgress.delayedCount}</span>
+              </div>
+              <div className="mc-maqueiros-kpi">
+                <span className="mc-maqueiros-kpi-label">Tempo total</span>
+                <span className="mc-maqueiros-kpi-value">{formatSeconds(historyProgress.totalOperationSeconds)}</span>
+              </div>
+            </div>
+
+            <div className="mc-maqueiros-table">
+              <div className="mc-maqueiros-table-head">
+                <span>Chamado</span>
+                <span>Origem</span>
+                <span>Destino</span>
+                <span>Status</span>
+                <span>Tempo</span>
+                <span>Data</span>
+              </div>
+
+              {historyProgress.monthCalls.length === 0 && <div className="mc-detail-empty">Nenhum transporte no periodo.</div>}
+
+              {historyProgress.monthCalls.slice(0, 18).map(call => (
+                <div className="mc-maqueiros-table-row" key={call.id}>
+                  <strong>#{call.number}</strong>
+                  <span>{call.origin?.name || '-'}</span>
+                  <span>{call.destination?.name || '-'}</span>
+                  <StatusPill value={call.status} />
+                  <span>{formatSeconds(getCallSla(call).totalSeconds)}</span>
+                  <span>{formatDateTime(getCallReferenceDate(call))}</span>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
-        <div className="maqueiro-progress-grid">
-          {progressList.length === 0 && <div className="empty-row">Nenhum maqueiro encontrado.</div>}
-
-          {progressList.map(progress => (
-            <MaqueiroProgressCard key={progress.maqueiro.id} progress={progress} onOpenHistory={setHistoryMaqueiroId} />
-          ))}
-        </div>
-      </section>
-
-      {historyProgress && (
-        <section className="panel maqueiro-history-panel no-pdf">
-          <div className="maqueiro-history-head">
-            <div>
-              <span className="section-kicker">Histórico individual</span>
-              <h2>{getMaqueiroName(historyProgress.maqueiro)}</h2>
-              <p>Transportes registrados em {selectedMonthLabel}.</p>
-            </div>
-            <button type="button" className="light-button" onClick={() => setHistoryMaqueiroId(null)}>Fechar</button>
+        <div className="mc-maqueiros-table-panel">
+          <div className="mc-maqueiros-table-header">
+            <h2>Status da equipe <span className="mc-calls-count">{maqueiros.length}</span></h2>
           </div>
 
-          <div className="maqueiro-history-summary">
-            <ProgressKpi label="Transportes" value={historyProgress.total} helper="no período" />
-            <ProgressKpi label="Concluídos" value={historyProgress.completed} helper="finalizados" />
-            <ProgressKpi label="Atrasos" value={historyProgress.delayedCount} helper="SLA crítico" />
-            <ProgressKpi label="Tempo total" value={formatSeconds(historyProgress.totalOperationSeconds)} helper="operação" />
-          </div>
+          {(() => {
+            const teamTotalPages = Math.ceil(maqueiros.length / teamItemsPerPage)
+            const teamPaginatedMaqueiros = maqueiros.slice(
+              (teamCurrentPage - 1) * teamItemsPerPage,
+              teamCurrentPage * teamItemsPerPage
+            )
 
-          <div className="maqueiro-history-table">
-            <div className="maqueiro-history-row head">
-              <span>Chamado</span>
-              <span>Origem</span>
-              <span>Destino</span>
-              <span>Status</span>
-              <span>Tempo</span>
-              <span>Data</span>
-            </div>
+            return (
+              <>
+                <div className="mc-maqueiros-table">
+                  <div className="mc-maqueiros-table-head">
+                    <span>Maqueiro</span>
+                    <span>Setor atual</span>
+                    <span>Status</span>
+                    <span>Atualizacao</span>
+                    <span>Alterar setor</span>
+                  </div>
 
-            {historyProgress.monthCalls.length === 0 && <div className="empty-row">Nenhum transporte para este maqueiro no período selecionado.</div>}
+                  {maqueiros.length === 0 && <div className="mc-detail-empty">Nenhum maqueiro encontrado.</div>}
 
-            {historyProgress.monthCalls.slice(0, 18).map(call => (
-              <div className="maqueiro-history-row" key={call.id}>
-                <strong>#{call.number}</strong>
-                <span>{call.origin?.name || '-'}</span>
-                <span>{call.destination?.name || '-'}</span>
-                <StatusPill value={call.status} />
-                <span>{formatSeconds(getCallSla(call).totalSeconds)}</span>
-                <span>{formatDateTime(getCallReferenceDate(call))}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+                  {teamPaginatedMaqueiros.map(m => (
+                    <div className="mc-maqueiros-table-row" key={m.id}>
+                      <div className="mc-maqueiros-table-person">
+                        <div className="mc-maqueiros-table-avatar">
+                          {String(m.full_name || 'M').slice(0, 1).toUpperCase()}
+                        </div>
+                        <div className="mc-maqueiros-table-info">
+                          <strong>{m.full_name}</strong>
+                          <small>{m.id}</small>
+                        </div>
+                      </div>
+                      <span>{m.current_sector_name || '-'}</span>
+                      <StatusPill value={m.status || 'SEM_STATUS'} />
+                      <span>{formatTime(m.updated_at)}</span>
+                      <div className="mc-maqueiros-sector-action">
+                        <select
+                          className="mc-maqueiros-sector-select"
+                          value={selectedSectorByMaqueiro[m.id] || m.current_sector_id || m.sector_id || ''}
+                          onChange={(event) => setSelectedSectorByMaqueiro(prev => ({
+                            ...prev,
+                            [m.id]: event.target.value
+                          }))}
+                        >
+                          <option value="">Selecionar</option>
+                          {activeSectors.map(sector => (
+                            <option key={sector.id} value={sector.id}>{sector.name}</option>
+                          ))}
+                        </select>
 
-      <section className="panel table-panel no-pdf">
-        <div className="panel-title-row">
-          <div>
-            <h2>Status da equipe</h2>
-            <span className="count-badge">{maqueiros.length}</span>
-          </div>
-        </div>
-
-        <div className="team-table operational-team-table">
-          <div className="team-head">
-            <span>Maqueiro</span>
-            <span>Setor atual</span>
-            <span>Status</span>
-            <span>Atualização</span>
-            <span>Alterar setor</span>
-          </div>
-
-          {maqueiros.length === 0 && <div className="empty-row">Nenhum maqueiro encontrado.</div>}
-
-          {maqueiros.map(m => (
-            <div className="team-row" key={m.id}>
-              <div className="person-cell">
-                <span className="avatar">{String(m.full_name || 'M').slice(0, 1).toUpperCase()}</span>
-                <div>
-                  <strong>{m.full_name}</strong>
-                  <small>{m.id}</small>
-                </div>
-              </div>
-              <span>{m.current_sector_name || '-'}</span>
-              <StatusPill value={m.status || 'SEM_STATUS'} />
-              <span>{formatTime(m.updated_at)}</span>
-              <div className="maqueiro-sector-action">
-                <select
-                  value={selectedSectorByMaqueiro[m.id] || m.current_sector_id || m.sector_id || ''}
-                  onChange={(event) => setSelectedSectorByMaqueiro(prev => ({
-                    ...prev,
-                    [m.id]: event.target.value
-                  }))}
-                >
-                  <option value="">Selecionar setor</option>
-                  {activeSectors.map(sector => (
-                    <option key={sector.id} value={sector.id}>{sector.name}</option>
+                        <button
+                          type="button"
+                          className="mc-maqueiros-save-btn"
+                          disabled={loading || activeSectors.length === 0}
+                          onClick={() => updateMaqueiroCurrentSector(m)}
+                        >
+                          Salvar
+                        </button>
+                      </div>
+                    </div>
                   ))}
-                </select>
+                </div>
 
-                <button
-                  type="button"
-                  className="small"
-                  disabled={loading || activeSectors.length === 0}
-                  onClick={() => updateMaqueiroCurrentSector(m)}
-                >
-                  Salvar
-                </button>
-              </div>
-            </div>
-          ))}
+                {teamTotalPages > 1 && (
+                  <div className="mc-maqueiros-pagination">
+                    <button
+                      className="mc-map-page-btn"
+                      onClick={() => setTeamCurrentPage(p => Math.max(1, p - 1))}
+                      disabled={teamCurrentPage === 1}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+
+                    <div className="mc-map-page-numbers">
+                      {Array.from({ length: teamTotalPages }, (_, i) => i + 1)
+                        .filter(page => {
+                          if (teamTotalPages <= 5) return true
+                          if (page === 1 || page === teamTotalPages) return true
+                          if (Math.abs(page - teamCurrentPage) <= 1) return true
+                          return false
+                        })
+                        .reduce((acc, page, idx, arr) => {
+                          if (idx > 0 && page - arr[idx - 1] > 1) acc.push('...')
+                          acc.push(page)
+                          return acc
+                        }, [])
+                        .map((page, idx) => (
+                          page === '...' ? (
+                            <span key={`dots-${idx}`} className="mc-map-page-dots">...</span>
+                          ) : (
+                            <button
+                              key={page}
+                              className={`mc-map-page-num ${teamCurrentPage === page ? 'active' : ''}`}
+                              onClick={() => setTeamCurrentPage(page)}
+                            >
+                              {page}
+                            </button>
+                          )
+                        ))
+                      }
+                    </div>
+
+                    <button
+                      className="mc-map-page-btn"
+                      onClick={() => setTeamCurrentPage(p => Math.min(teamTotalPages, p + 1))}
+                      disabled={teamCurrentPage === teamTotalPages}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
+              </>
+            )
+          })()}
         </div>
       </section>
     </>
@@ -3758,6 +4003,8 @@ function EmployeesPage({ employees, profile, refreshEmployees, registerAudit, se
   const [saving, setSaving] = useState(false)
   const [localError, setLocalError] = useState('')
   const [localSuccess, setLocalSuccess] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 10
 
   const filteredEmployees = useMemo(() => {
     const term = normalizeText(search)
@@ -3984,10 +4231,10 @@ function EmployeesPage({ employees, profile, refreshEmployees, registerAudit, se
           <div className="employee-filters">
             <input
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => { setSearch(event.target.value); setCurrentPage(1) }}
               placeholder="Buscar por nome, e-mail, telefone..."
             />
-            <select value={roleFilter} onChange={(event) => setRoleFilter(event.target.value)}>
+            <select value={roleFilter} onChange={(event) => { setRoleFilter(event.target.value); setCurrentPage(1) }}>
               <option value="TODOS">Todos os cargos</option>
               {EMPLOYEE_ROLES.map(role => (
                 <option key={role.value} value={role.value}>{role.label}</option>
@@ -3997,50 +4244,115 @@ function EmployeesPage({ employees, profile, refreshEmployees, registerAudit, se
           </div>
         </div>
 
-        <div className="employees-table">
-          <div className="employees-head">
-            <span>Funcionário</span>
-            <span>Cargo</span>
-            <span>Status</span>
-            <span>Contato</span>
-            <span>Ações</span>
-          </div>
+        {(() => {
+          const totalPages = Math.ceil(filteredEmployees.length / itemsPerPage)
+          const paginatedEmployees = filteredEmployees.slice(
+            (currentPage - 1) * itemsPerPage,
+            currentPage * itemsPerPage
+          )
 
-          {filteredEmployees.length === 0 && <div className="empty-row">Nenhum funcionário encontrado.</div>}
-
-          {filteredEmployees.map(employee => (
-            <div className="employees-row" key={employee.id}>
-              <div className="person-cell">
-                <span className="avatar">{employeeInitials(employee)}</span>
-                <div>
-                  <strong>{employeeDisplayName(employee)}</strong>
-                  <small>{employee.email || 'E-mail não cadastrado'}</small>
+          return (
+            <>
+              <div className="employees-table">
+                <div className="employees-head">
+                  <span>Funcionario</span>
+                  <span>Cargo</span>
+                  <span>Status</span>
+                  <span>Contato</span>
+                  <span>Acoes</span>
                 </div>
+
+                {filteredEmployees.length === 0 && <div className="empty-row">Nenhum funcionario encontrado.</div>}
+
+                {paginatedEmployees.map(employee => (
+                  <div className="employees-row" key={employee.id}>
+                    <div className="person-cell">
+                      <span className="avatar">{employeeInitials(employee)}</span>
+                      <div>
+                        <strong>{employeeDisplayName(employee)}</strong>
+                        <small>{employee.email || 'E-mail nao cadastrado'}</small>
+                      </div>
+                    </div>
+
+                    <SoftPill tone={employee.role === 'MAQUEIRO' ? 'success-soft' : employee.role === 'COORDENADOR' || employee.role === 'ADMIN' ? 'warning-soft' : 'neutral-soft'}>
+                      {formatValue(employee.role)}
+                    </SoftPill>
+
+                    <span className={`status-pill ${employee.active === false ? 'muted' : 'ok'}`}>
+                      {employee.active === false ? 'Inativo' : 'Ativo'}
+                    </span>
+
+                    <div className="employee-contact-cell">
+                      <strong>{employee.phone || 'Sem telefone'}</strong>
+                      <small>{employee.id}</small>
+                    </div>
+
+                    <div className="employee-actions">
+                      <button type="button" className="light-button small" onClick={() => openEditModal(employee)}>Editar</button>
+                      <button type="button" className="light-button small" onClick={() => openResetPasswordModal(employee)}>Resetar senha</button>
+                      <button type="button" className={employee.active === false ? 'small' : 'danger small'} onClick={() => toggleEmployeeActive(employee)} disabled={saving || employee.id === profile?.id}>
+                        {employee.active === false ? 'Ativar' : 'Desativar'}
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              <SoftPill tone={employee.role === 'MAQUEIRO' ? 'success-soft' : employee.role === 'COORDENADOR' || employee.role === 'ADMIN' ? 'warning-soft' : 'neutral-soft'}>
-                {formatValue(employee.role)}
-              </SoftPill>
+              {totalPages > 1 && (
+                <div className="mc-maqueiros-pagination">
+                  <button
+                    className="mc-map-page-btn"
+                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
 
-              <span className={`status-pill ${employee.active === false ? 'muted' : 'ok'}`}>
-                {employee.active === false ? 'Inativo' : 'Ativo'}
-              </span>
+                  <div className="mc-map-page-numbers">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .filter(page => {
+                        if (totalPages <= 5) return true
+                        if (page === 1 || page === totalPages) return true
+                        if (Math.abs(page - currentPage) <= 1) return true
+                        return false
+                      })
+                      .reduce((acc, page, idx, arr) => {
+                        if (idx > 0 && page - arr[idx - 1] > 1) acc.push('...')
+                        acc.push(page)
+                        return acc
+                      }, [])
+                      .map((page, idx) => (
+                        page === '...' ? (
+                          <span key={`dots-${idx}`} className="mc-map-page-dots">...</span>
+                        ) : (
+                          <button
+                            key={page}
+                            className={`mc-map-page-num ${currentPage === page ? 'active' : ''}`}
+                            onClick={() => setCurrentPage(page)}
+                          >
+                            {page}
+                          </button>
+                        )
+                      ))
+                    }
+                  </div>
 
-              <div className="employee-contact-cell">
-                <strong>{employee.phone || 'Sem telefone'}</strong>
-                <small>{employee.id}</small>
-              </div>
-
-              <div className="employee-actions">
-                <button type="button" className="light-button small" onClick={() => openEditModal(employee)}>Editar</button>
-                <button type="button" className="light-button small" onClick={() => openResetPasswordModal(employee)}>Resetar senha</button>
-                <button type="button" className={employee.active === false ? 'small' : 'danger small'} onClick={() => toggleEmployeeActive(employee)} disabled={saving || employee.id === profile?.id}>
-                  {employee.active === false ? 'Ativar' : 'Desativar'}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+                  <button
+                    className="mc-map-page-btn"
+                    onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                    disabled={currentPage === totalPages}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                </div>
+              )}
+            </>
+          )
+        }          )()}
       </section>
 
       {modalMode === 'create' && (
@@ -4408,904 +4720,6 @@ function SkeletonLoader() {
 }
 
 
-
-const SHIFT_OPTIONS = [
-  { value: 'MANHA', label: 'Manhã', start: '07:00', end: '13:00' },
-  { value: 'TARDE', label: 'Tarde', start: '13:00', end: '19:00' },
-  { value: 'NOITE', label: 'Noite', start: '19:00', end: '07:00' },
-  { value: 'DIURNO', label: 'Diurno', start: '07:00', end: '19:00' },
-  { value: 'PLANTAO_12X36', label: 'Plantão 12x36', start: '07:00', end: '19:00' }
-]
-
-const EMPTY_SCHEDULE_FORM = {
-  id: null,
-  maqueiro_id: '',
-  sector_id: '',
-  shift_date: new Date().toISOString().slice(0, 10),
-  shift_name: 'DIURNO',
-  start_time: '07:00',
-  end_time: '19:00',
-  notes: '',
-  active: true
-}
-
-function getCurrentDateValue() {
-  return new Date().toISOString().slice(0, 10)
-}
-
-function getDateFromMonth(monthValue, day = 1) {
-  const [year, month] = String(monthValue || getCurrentMonthValue()).split('-')
-  return `${year}-${month}-${String(day).padStart(2, '0')}`
-}
-
-function formatDateOnly(dateString) {
-  if (!dateString) return '-'
-  try {
-    const [year, month, day] = String(dateString).slice(0, 10).split('-')
-    if (!year || !month || !day) return dateString
-    return `${day}/${month}/${year}`
-  } catch (_error) {
-    return dateString
-  }
-}
-
-function normalizeScheduleRow(row = {}) {
-  return {
-    ...row,
-    maqueiro_name: row.maqueiro?.full_name || row.maqueiro_name || row.full_name || 'Maqueiro',
-    sector_name: row.sector?.name || row.sector_name || 'Setor não informado'
-  }
-}
-
-function getMaqueiroDefaultSectorId(maqueiro) {
-  return maqueiro?.sector_id || maqueiro?.current_sector_id || maqueiro?.currentSectorId || ''
-}
-
-function SchedulePage({ schedules, maqueiros, sectors, profile, refreshData, registerAudit, setGlobalSuccess, setGlobalError }) {
-  const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthValue())
-  const [form, setForm] = useState(() => ({
-    ...EMPTY_SCHEDULE_FORM,
-    shift_date: getDateFromMonth(getCurrentMonthValue(), 1)
-  }))
-  const [quickForm, setQuickForm] = useState(() => ({
-    maqueiro_id: '',
-    sector_id: '',
-    shift_name: 'PLANTAO_12X36',
-    start_time: '07:00',
-    end_time: '19:00',
-    notes: 'Escala 12x36 automática'
-  }))
-  const [quickStartDate, setQuickStartDate] = useState(getDateFromMonth(getCurrentMonthValue(), 1))
-  const [quickSelectedDates, setQuickSelectedDates] = useState([])
-  const [selectedMaqueiroForDefault, setSelectedMaqueiroForDefault] = useState('')
-  const [selectedDefaultSector, setSelectedDefaultSector] = useState('')
-  const [copyFromMonth, setCopyFromMonth] = useState(getCurrentMonthValue())
-  const [copyToMonth, setCopyToMonth] = useState(getCurrentMonthValue())
-  const [swapScheduleA, setSwapScheduleA] = useState('')
-  const [swapScheduleB, setSwapScheduleB] = useState('')
-  const [saving, setSaving] = useState(false)
-  const [localError, setLocalError] = useState('')
-  const [localSuccess, setLocalSuccess] = useState('')
-
-  const activeMaqueiros = useMemo(() => {
-    return (maqueiros || [])
-      .filter(item => item.active !== false)
-      .slice()
-      .sort((a, b) => getMaqueiroName(a).localeCompare(getMaqueiroName(b)))
-  }, [maqueiros])
-
-  const activeSectors = useMemo(() => {
-    return (sectors || [])
-      .filter(item => item.active !== false)
-      .slice()
-      .sort((a, b) => Number(a.order_position ?? 999) - Number(b.order_position ?? 999) || String(a.name).localeCompare(String(b.name)))
-  }, [sectors])
-
-  const monthSchedules = useMemo(() => {
-    return (schedules || [])
-      .map(normalizeScheduleRow)
-      .filter(item => String(item.shift_date || '').slice(0, 7) === selectedMonth)
-      .sort((a, b) => {
-        const dateCompare = String(a.shift_date || '').localeCompare(String(b.shift_date || ''))
-        if (dateCompare !== 0) return dateCompare
-        const timeCompare = String(a.start_time || '').localeCompare(String(b.start_time || ''))
-        if (timeCompare !== 0) return timeCompare
-        return String(a.maqueiro_name || '').localeCompare(String(b.maqueiro_name || ''))
-      })
-  }, [schedules, selectedMonth])
-
-  const todaySchedules = useMemo(() => {
-    const today = getCurrentDateValue()
-    return (schedules || [])
-      .map(normalizeScheduleRow)
-      .filter(item => String(item.shift_date || '').slice(0, 10) === today && item.active !== false)
-  }, [schedules])
-
-  const daysInMonth = useMemo(() => {
-    const [year, month] = String(selectedMonth || getCurrentMonthValue()).split('-').map(Number)
-    if (!year || !month) return 31
-    return new Date(year, month, 0).getDate()
-  }, [selectedMonth])
-
-  const monthDays = useMemo(() => {
-    return Array.from({ length: daysInMonth }).map((_, index) => {
-      const day = index + 1
-      const dateKey = getDateFromMonth(selectedMonth, day)
-      const date = new Date(`${dateKey}T12:00:00`)
-      return {
-        day,
-        dateKey,
-        weekDay: date.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
-        schedules: monthSchedules.filter(item => String(item.shift_date || '').slice(0, 10) === dateKey)
-      }
-    })
-  }, [daysInMonth, monthSchedules, selectedMonth])
-
-  const coverageByDay = useMemo(() => {
-    const map = new Map()
-    monthSchedules.forEach(item => {
-      const key = String(item.shift_date || '').slice(0, 10)
-      map.set(key, (map.get(key) || 0) + 1)
-    })
-    return map
-  }, [monthSchedules])
-
-  const selectedSwapA = monthSchedules.find(item => item.id === swapScheduleA)
-  const selectedSwapB = monthSchedules.find(item => item.id === swapScheduleB)
-
-  function updateForm(field, value) {
-    setForm(prev => ({ ...prev, [field]: value }))
-  }
-
-  function updateQuickForm(field, value) {
-    setQuickForm(prev => ({ ...prev, [field]: value }))
-  }
-
-  function applyShiftPreset(value) {
-    const preset = SHIFT_OPTIONS.find(item => item.value === value)
-    setForm(prev => ({
-      ...prev,
-      shift_name: value,
-      start_time: preset?.start || prev.start_time,
-      end_time: preset?.end || prev.end_time
-    }))
-  }
-
-  function applyQuickShiftPreset(value) {
-    const preset = SHIFT_OPTIONS.find(item => item.value === value)
-    setQuickForm(prev => ({
-      ...prev,
-      shift_name: value,
-      start_time: preset?.start || prev.start_time,
-      end_time: preset?.end || prev.end_time
-    }))
-  }
-
-  function resetForm() {
-    setForm({
-      ...EMPTY_SCHEDULE_FORM,
-      shift_date: getDateFromMonth(selectedMonth, 1)
-    })
-    setLocalError('')
-    setLocalSuccess('')
-  }
-
-  function editSchedule(schedule) {
-    setForm({
-      id: schedule.id,
-      maqueiro_id: schedule.maqueiro_id || schedule.maqueiro?.id || '',
-      sector_id: schedule.sector_id || schedule.sector?.id || '',
-      shift_date: String(schedule.shift_date || '').slice(0, 10),
-      shift_name: schedule.shift_name || 'DIURNO',
-      start_time: String(schedule.start_time || '07:00').slice(0, 5),
-      end_time: String(schedule.end_time || '19:00').slice(0, 5),
-      notes: schedule.notes || '',
-      active: schedule.active !== false
-    })
-    setLocalError('')
-    setLocalSuccess('')
-    window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 40)
-  }
-
-  function toggleQuickDate(dateKey) {
-    setQuickSelectedDates(prev => {
-      if (prev.includes(dateKey)) return prev.filter(item => item !== dateKey)
-      return [...prev, dateKey].sort()
-    })
-  }
-
-  function clearQuickDates() {
-    setQuickSelectedDates([])
-  }
-
-  function markAllMonthDays() {
-    setQuickSelectedDates(monthDays.map(item => item.dateKey))
-  }
-
-  function mark12x36Days() {
-    setLocalError('')
-    setLocalSuccess('')
-
-    if (!quickStartDate || String(quickStartDate).slice(0, 7) !== selectedMonth) {
-      setLocalError('A data inicial do 12x36 precisa estar dentro do mês selecionado.')
-      return
-    }
-
-    const startDay = Number(String(quickStartDate).slice(8, 10))
-    const dates = []
-
-    for (let day = startDay; day <= daysInMonth; day += 2) {
-      dates.push(getDateFromMonth(selectedMonth, day))
-    }
-
-    setQuickSelectedDates(dates)
-    applyQuickShiftPreset('PLANTAO_12X36')
-    setLocalSuccess(`12x36 marcado automaticamente: ${dates.length} plantão${dates.length === 1 ? '' : 'ões'}.`)
-  }
-
-  function chooseScheduleForSwap(scheduleId) {
-    if (swapScheduleA === scheduleId) {
-      setSwapScheduleA('')
-      return
-    }
-
-    if (swapScheduleB === scheduleId) {
-      setSwapScheduleB('')
-      return
-    }
-
-    if (!swapScheduleA) {
-      setSwapScheduleA(scheduleId)
-      return
-    }
-
-    if (!swapScheduleB) {
-      setSwapScheduleB(scheduleId)
-      return
-    }
-
-    setSwapScheduleA(scheduleId)
-    setSwapScheduleB('')
-  }
-
-  function scheduleOptionLabel(schedule) {
-    if (!schedule) return ''
-    return `${formatDateOnly(schedule.shift_date)} • ${String(schedule.start_time || '').slice(0, 5)} • ${schedule.maqueiro_name} • ${schedule.sector_name}`
-  }
-
-  async function saveSchedule(event) {
-    event.preventDefault()
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-    setGlobalError?.('')
-    setGlobalSuccess?.('')
-
-    try {
-      if (!form.maqueiro_id) throw new Error('Selecione o maqueiro.')
-      if (!form.sector_id) throw new Error('Selecione o setor.')
-      if (!form.shift_date) throw new Error('Informe a data da escala.')
-      if (!form.shift_name) throw new Error('Informe o turno.')
-      if (!form.start_time || !form.end_time) throw new Error('Informe o horário inicial e final.')
-
-      const { error: rpcError } = await supabase.rpc('coordinator_upsert_maqueiro_schedule', {
-        p_schedule_id: form.id,
-        p_maqueiro_id: form.maqueiro_id,
-        p_sector_id: form.sector_id,
-        p_shift_date: form.shift_date,
-        p_shift_name: form.shift_name,
-        p_start_time: form.start_time,
-        p_end_time: form.end_time,
-        p_notes: form.notes || '',
-        p_active: form.active
-      })
-
-      if (rpcError) throw rpcError
-
-      const maqueiro = activeMaqueiros.find(item => item.id === form.maqueiro_id)
-      const sector = activeSectors.find(item => item.id === form.sector_id)
-      await registerAudit?.('ESCALA', `${form.id ? 'Atualizou' : 'Criou'} escala de ${getMaqueiroName(maqueiro)} em ${sector?.name || 'setor'} para ${formatDateOnly(form.shift_date)}`, {
-        scheduleId: form.id,
-        maqueiroId: form.maqueiro_id,
-        sectorId: form.sector_id,
-        shiftDate: form.shift_date
-      })
-
-      await refreshData()
-      setLocalSuccess('Escala salva com sucesso.')
-      setGlobalSuccess?.('Escala salva com sucesso.')
-      resetForm()
-    } catch (error) {
-      const message = error?.message || 'Erro ao salvar escala.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function saveSelectedDates(event) {
-    event.preventDefault()
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-    setGlobalError?.('')
-    setGlobalSuccess?.('')
-
-    try {
-      if (!quickForm.maqueiro_id) throw new Error('Selecione o maqueiro para montar a escala.')
-      if (!quickForm.sector_id) throw new Error('Selecione o setor da escala.')
-      if (!quickSelectedDates.length) throw new Error('Marque pelo menos uma data na tabela.')
-      if (!quickForm.shift_name) throw new Error('Selecione o turno.')
-      if (!quickForm.start_time || !quickForm.end_time) throw new Error('Informe início e fim do plantão.')
-
-      for (const dateKey of quickSelectedDates) {
-        const { error: rpcError } = await supabase.rpc('coordinator_upsert_maqueiro_schedule', {
-          p_schedule_id: null,
-          p_maqueiro_id: quickForm.maqueiro_id,
-          p_sector_id: quickForm.sector_id,
-          p_shift_date: dateKey,
-          p_shift_name: quickForm.shift_name,
-          p_start_time: quickForm.start_time,
-          p_end_time: quickForm.end_time,
-          p_notes: quickForm.notes || '',
-          p_active: true
-        })
-
-        if (rpcError) throw rpcError
-      }
-
-      const maqueiro = activeMaqueiros.find(item => item.id === quickForm.maqueiro_id)
-      const sector = activeSectors.find(item => item.id === quickForm.sector_id)
-      await registerAudit?.('ESCALA 12X36', `Montou ${quickSelectedDates.length} plantões para ${getMaqueiroName(maqueiro)} em ${sector?.name || 'setor'} no mês ${getMonthLabel(selectedMonth)}`, {
-        maqueiroId: quickForm.maqueiro_id,
-        sectorId: quickForm.sector_id,
-        month: selectedMonth,
-        dates: quickSelectedDates
-      })
-
-      await refreshData()
-      setLocalSuccess(`${quickSelectedDates.length} plantão${quickSelectedDates.length === 1 ? '' : 'ões'} salvo${quickSelectedDates.length === 1 ? '' : 's'} com sucesso.`)
-      setGlobalSuccess?.('Escala mensal salva com sucesso.')
-      setQuickSelectedDates([])
-    } catch (error) {
-      const message = error?.message || 'Erro ao salvar escala mensal.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function deleteSchedule(schedule) {
-    const ok = window.confirm(`Cancelar/remover escala de ${schedule.maqueiro_name || getMaqueiroName(schedule.maqueiro)} em ${formatDateOnly(schedule.shift_date)}?`)
-    if (!ok) return
-
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-
-    try {
-      const { error: rpcError } = await supabase.rpc('coordinator_delete_maqueiro_schedule', {
-        p_schedule_id: schedule.id
-      })
-
-      if (rpcError) throw rpcError
-
-      await registerAudit?.('ESCALA', `Removeu escala de ${schedule.maqueiro_name || getMaqueiroName(schedule.maqueiro)} em ${formatDateOnly(schedule.shift_date)}`, { scheduleId: schedule.id })
-      await refreshData()
-      setLocalSuccess('Escala removida.')
-      setGlobalSuccess?.('Escala removida.')
-    } catch (error) {
-      const message = error?.message || 'Erro ao remover escala.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function swapSchedules(event) {
-    event.preventDefault()
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-    setGlobalError?.('')
-    setGlobalSuccess?.('')
-
-    try {
-      if (!swapScheduleA || !swapScheduleB) throw new Error('Selecione duas escalas para realizar a troca.')
-      if (swapScheduleA === swapScheduleB) throw new Error('Selecione duas escalas diferentes.')
-
-      const { error: rpcError } = await supabase.rpc('coordinator_swap_maqueiro_schedules', {
-        p_schedule_a_id: swapScheduleA,
-        p_schedule_b_id: swapScheduleB,
-        p_reason: 'Troca de plantão realizada pelo coordenador'
-      })
-
-      if (rpcError) throw rpcError
-
-      await registerAudit?.('TROCA DE ESCALA', `Realizou troca entre ${scheduleOptionLabel(selectedSwapA)} e ${scheduleOptionLabel(selectedSwapB)}`, {
-        scheduleA: swapScheduleA,
-        scheduleB: swapScheduleB
-      })
-
-      await refreshData()
-      setSwapScheduleA('')
-      setSwapScheduleB('')
-      setLocalSuccess('Troca realizada com sucesso.')
-      setGlobalSuccess?.('Troca de escala realizada com sucesso.')
-    } catch (error) {
-      const message = error?.message || 'Erro ao realizar troca.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function saveDefaultSector(event) {
-    event.preventDefault()
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-
-    try {
-      if (!selectedMaqueiroForDefault) throw new Error('Selecione o maqueiro.')
-      if (!selectedDefaultSector) throw new Error('Selecione o setor padrão.')
-
-      const { error: rpcError } = await supabase.rpc('coordinator_update_maqueiro_default_sector', {
-        p_maqueiro_id: selectedMaqueiroForDefault,
-        p_sector_id: selectedDefaultSector
-      })
-
-      if (rpcError) throw rpcError
-
-      const maqueiro = activeMaqueiros.find(item => item.id === selectedMaqueiroForDefault)
-      const sector = activeSectors.find(item => item.id === selectedDefaultSector)
-      await registerAudit?.('SETOR DO MAQUEIRO', `Definiu ${sector?.name || 'setor'} como setor padrão de ${getMaqueiroName(maqueiro)}`, {
-        maqueiroId: selectedMaqueiroForDefault,
-        sectorId: selectedDefaultSector
-      })
-
-      await refreshData()
-      setLocalSuccess('Setor padrão atualizado.')
-      setGlobalSuccess?.('Setor padrão do maqueiro atualizado.')
-    } catch (error) {
-      const message = error?.message || 'Erro ao atualizar setor padrão.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function copyScheduleMonth(event) {
-    event.preventDefault()
-    setSaving(true)
-    setLocalError('')
-    setLocalSuccess('')
-
-    try {
-      if (!copyFromMonth || !copyToMonth) throw new Error('Informe os meses de origem e destino.')
-
-      const { data, error: rpcError } = await supabase.rpc('coordinator_copy_maqueiro_schedule_month', {
-        p_from_month: `${copyFromMonth}-01`,
-        p_to_month: `${copyToMonth}-01`
-      })
-
-      if (rpcError) throw rpcError
-
-      await registerAudit?.('ESCALA', `Copiou escala de ${getMonthLabel(copyFromMonth)} para ${getMonthLabel(copyToMonth)}`, {
-        fromMonth: copyFromMonth,
-        toMonth: copyToMonth
-      })
-
-      await refreshData()
-      setLocalSuccess(`Escala copiada. Registros criados/atualizados: ${data ?? 0}.`)
-      setGlobalSuccess?.('Escala do mês copiada com sucesso.')
-    } catch (error) {
-      const message = error?.message || 'Erro ao copiar escala.'
-      setLocalError(message)
-      setGlobalError?.(message)
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  return (
-    <>
-      <PageHeader
-        title="Escala mensal"
-        subtitle="Planejamento mensal 12x36. A escala não bloqueia o app; o setor em tempo real é definido em Maqueiros > Alterar setor."
-        profile={profile}
-        right={
-          <div className="filter-row">
-            <input type="month" value={selectedMonth} onChange={(event) => {
-              const month = event.target.value
-              setSelectedMonth(month)
-              setQuickStartDate(getDateFromMonth(month, 1))
-              setForm(prev => ({ ...prev, shift_date: getDateFromMonth(month, 1) }))
-              setQuickSelectedDates([])
-            }} />
-            <button type="button" className="light-button" onClick={refreshData} disabled={saving}>Atualizar</button>
-          </div>
-        }
-      />
-
-      {(localError || localSuccess) && (
-        <div className="schedule-message-row no-print">
-          {localError && <div className="error schedule-inline-message">{localError}</div>}
-          {localSuccess && <div className="success schedule-inline-message">{localSuccess}</div>}
-        </div>
-      )}
-
-      <section className="schedule-metrics-grid">
-        <MetricCard label="Maqueiros ativos" value={activeMaqueiros.length} sub="podem entrar na escala" tone="teal" />
-        <MetricCard label="Setores ativos" value={activeSectors.length} sub="locais disponíveis" tone="blue" />
-        <MetricCard label="Escalas no mês" value={monthSchedules.length} sub={getMonthLabel(selectedMonth)} tone="amber" />
-        <MetricCard label="Escalas hoje" value={todaySchedules.length} sub={formatDateOnly(getCurrentDateValue())} tone="teal" />
-      </section>
-
-      <section className="panel schedule-builder-panel">
-        <div className="panel-title-row">
-          <div>
-            <h2>Montagem rápida da escala</h2>
-            <span className="count-badge">caixa de seleção • 12x36 automático</span>
-          </div>
-          <div className="schedule-selected-count">
-            {quickSelectedDates.length} data{quickSelectedDates.length === 1 ? '' : 's'} marcada{quickSelectedDates.length === 1 ? '' : 's'}
-          </div>
-        </div>
-
-        <form className="schedule-builder-form" onSubmit={saveSelectedDates}>
-          <label>
-            Maqueiro
-            <select value={quickForm.maqueiro_id} onChange={(event) => updateQuickForm('maqueiro_id', event.target.value)}>
-              <option value="">Selecione</option>
-              {activeMaqueiros.map(maqueiro => (
-                <option key={maqueiro.id} value={maqueiro.id}>{getMaqueiroName(maqueiro)}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Setor
-            <select value={quickForm.sector_id} onChange={(event) => updateQuickForm('sector_id', event.target.value)}>
-              <option value="">Selecione</option>
-              {activeSectors.map(sector => (
-                <option key={sector.id} value={sector.id}>{sector.name}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Turno
-            <select value={quickForm.shift_name} onChange={(event) => applyQuickShiftPreset(event.target.value)}>
-              {SHIFT_OPTIONS.map(option => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Início
-            <input type="time" value={quickForm.start_time} onChange={(event) => updateQuickForm('start_time', event.target.value)} />
-          </label>
-
-          <label>
-            Fim
-            <input type="time" value={quickForm.end_time} onChange={(event) => updateQuickForm('end_time', event.target.value)} />
-          </label>
-
-          <label>
-            Data inicial 12x36
-            <input type="date" value={quickStartDate} onChange={(event) => setQuickStartDate(event.target.value)} />
-          </label>
-
-          <label className="schedule-builder-notes">
-            Observação
-            <input value={quickForm.notes} onChange={(event) => updateQuickForm('notes', event.target.value)} placeholder="Ex.: escala 12x36, cobertura, plantão extra" />
-          </label>
-
-          <div className="schedule-builder-actions">
-            <button type="button" onClick={mark12x36Days} disabled={saving}>Marcar 12x36</button>
-            <button type="button" className="light-button" onClick={markAllMonthDays} disabled={saving}>Marcar mês inteiro</button>
-            <button type="button" className="light-button" onClick={clearQuickDates} disabled={saving}>Limpar datas</button>
-            <button type="submit" disabled={saving || quickSelectedDates.length === 0}>{saving ? 'Salvando...' : 'Salvar datas marcadas'}</button>
-          </div>
-        </form>
-
-        <div className="schedule-month-selector-table">
-          <div className="schedule-month-selector-head">
-            <span>Marcar</span>
-            <span>Data</span>
-            <span>Dia</span>
-            <span>Plantões já cadastrados</span>
-          </div>
-
-          {monthDays.map(day => {
-            const checked = quickSelectedDates.includes(day.dateKey)
-            return (
-              <label className={`schedule-month-selector-row ${checked ? 'selected' : ''}`} key={day.dateKey}>
-                <span>
-                  <input type="checkbox" checked={checked} onChange={() => toggleQuickDate(day.dateKey)} />
-                </span>
-                <strong>{formatDateOnly(day.dateKey)}</strong>
-                <span>{day.weekDay}</span>
-                <div className="schedule-day-chips">
-                  {day.schedules.length === 0 && <small>Sem plantão</small>}
-                  {day.schedules.map(schedule => (
-                    <button type="button" key={schedule.id} className="schedule-mini-chip" onClick={(event) => {
-                      event.preventDefault()
-                      editSchedule(schedule)
-                    }}>
-                      {schedule.maqueiro_name} • {String(schedule.start_time || '').slice(0, 5)}
-                    </button>
-                  ))}
-                </div>
-              </label>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="schedule-layout schedule-secondary-layout">
-        <article className="panel schedule-form-panel">
-          <div className="panel-title-row">
-            <div>
-              <h2>{form.id ? 'Editar escala individual' : 'Lançamento individual'}</h2>
-              <span className="count-badge">ajuste fino</span>
-            </div>
-            {form.id && <button type="button" className="light-button" onClick={resetForm}>Nova escala</button>}
-          </div>
-
-          <form className="schedule-form-grid" onSubmit={saveSchedule}>
-            <label>
-              Maqueiro
-              <select value={form.maqueiro_id} onChange={(event) => updateForm('maqueiro_id', event.target.value)}>
-                <option value="">Selecione</option>
-                {activeMaqueiros.map(maqueiro => (
-                  <option key={maqueiro.id} value={maqueiro.id}>{getMaqueiroName(maqueiro)}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Setor da escala
-              <select value={form.sector_id} onChange={(event) => updateForm('sector_id', event.target.value)}>
-                <option value="">Selecione</option>
-                {activeSectors.map(sector => (
-                  <option key={sector.id} value={sector.id}>{sector.name}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Data
-              <input type="date" value={form.shift_date} onChange={(event) => updateForm('shift_date', event.target.value)} />
-            </label>
-
-            <label>
-              Turno
-              <select value={form.shift_name} onChange={(event) => applyShiftPreset(event.target.value)}>
-                {SHIFT_OPTIONS.map(option => (
-                  <option key={option.value} value={option.value}>{option.label}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Início
-              <input type="time" value={form.start_time} onChange={(event) => updateForm('start_time', event.target.value)} />
-            </label>
-
-            <label>
-              Fim
-              <input type="time" value={form.end_time} onChange={(event) => updateForm('end_time', event.target.value)} />
-            </label>
-
-            <label className="schedule-form-notes">
-              Observação
-              <input value={form.notes} onChange={(event) => updateForm('notes', event.target.value)} placeholder="Ex.: cobertura, troca, restrição operacional" />
-            </label>
-
-            <label className="check-row schedule-active-check">
-              <input type="checkbox" checked={form.active} onChange={(event) => updateForm('active', event.target.checked)} />
-              Escala ativa
-            </label>
-
-            <div className="schedule-form-actions">
-              <button type="submit" disabled={saving}>{saving ? 'Salvando...' : form.id ? 'Salvar alteração' : 'Adicionar escala'}</button>
-              <button type="button" className="light-button" onClick={resetForm} disabled={saving}>Limpar</button>
-            </div>
-          </form>
-        </article>
-
-        <aside className="panel schedule-default-panel">
-          <div className="panel-title-row">
-            <div>
-              <h2>Setor padrão</h2>
-              <span className="count-badge">usado pelo app</span>
-            </div>
-          </div>
-
-          <form className="schedule-default-form" onSubmit={saveDefaultSector}>
-            <label>
-              Maqueiro
-              <select value={selectedMaqueiroForDefault} onChange={(event) => {
-                const maqueiroId = event.target.value
-                const maqueiro = activeMaqueiros.find(item => item.id === maqueiroId)
-                setSelectedMaqueiroForDefault(maqueiroId)
-                setSelectedDefaultSector(getMaqueiroDefaultSectorId(maqueiro))
-              }}>
-                <option value="">Selecione</option>
-                {activeMaqueiros.map(maqueiro => (
-                  <option key={maqueiro.id} value={maqueiro.id}>{getMaqueiroName(maqueiro)}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Setor definido pelo coordenador
-              <select value={selectedDefaultSector} onChange={(event) => setSelectedDefaultSector(event.target.value)}>
-                <option value="">Selecione</option>
-                {activeSectors.map(sector => (
-                  <option key={sector.id} value={sector.id}>{sector.name}</option>
-                ))}
-              </select>
-            </label>
-
-            <button type="submit" disabled={saving}>Salvar setor padrão</button>
-          </form>
-
-          <div className="schedule-default-list">
-            <h3>Maqueiros e setores</h3>
-            {activeMaqueiros.slice(0, 8).map(maqueiro => (
-              <div key={maqueiro.id}>
-                <span className="mini-avatar">{String(getMaqueiroName(maqueiro)).slice(0, 1).toUpperCase()}</span>
-                <strong>{getMaqueiroName(maqueiro)}</strong>
-                <small>{getSectorNameFromMaqueiro(maqueiro) || 'Sem setor definido'}</small>
-              </div>
-            ))}
-          </div>
-        </aside>
-      </section>
-
-      <section className="panel schedule-swap-panel no-print">
-        <div className="panel-title-row">
-          <div>
-            <h2>Troca de plantão</h2>
-            <span className="count-badge">selecione duas escalas</span>
-          </div>
-        </div>
-
-        <form className="schedule-swap-form" onSubmit={swapSchedules}>
-          <label>
-            Escala 1
-            <select value={swapScheduleA} onChange={(event) => setSwapScheduleA(event.target.value)}>
-              <option value="">Selecione</option>
-              {monthSchedules.map(schedule => (
-                <option key={schedule.id} value={schedule.id}>{scheduleOptionLabel(schedule)}</option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            Escala 2
-            <select value={swapScheduleB} onChange={(event) => setSwapScheduleB(event.target.value)}>
-              <option value="">Selecione</option>
-              {monthSchedules.map(schedule => (
-                <option key={schedule.id} value={schedule.id}>{scheduleOptionLabel(schedule)}</option>
-              ))}
-            </select>
-          </label>
-
-          <button type="submit" disabled={saving || !swapScheduleA || !swapScheduleB}>Realizar troca</button>
-        </form>
-
-        <div className="schedule-swap-preview">
-          <div>
-            <small>Escala 1</small>
-            <strong>{selectedSwapA ? scheduleOptionLabel(selectedSwapA) : 'Nada selecionado'}</strong>
-          </div>
-          <div>
-            <small>Escala 2</small>
-            <strong>{selectedSwapB ? scheduleOptionLabel(selectedSwapB) : 'Nada selecionado'}</strong>
-          </div>
-        </div>
-      </section>
-
-      <section className="panel schedule-copy-panel no-print">
-        <div className="panel-title-row">
-          <div>
-            <h2>Copiar escala mensal</h2>
-            <span className="count-badge">atalho para montar mês novo</span>
-          </div>
-        </div>
-
-        <form className="schedule-copy-form" onSubmit={copyScheduleMonth}>
-          <label>
-            Copiar de
-            <input type="month" value={copyFromMonth} onChange={(event) => setCopyFromMonth(event.target.value)} />
-          </label>
-          <label>
-            Para
-            <input type="month" value={copyToMonth} onChange={(event) => setCopyToMonth(event.target.value)} />
-          </label>
-          <button type="submit" disabled={saving}>Copiar mês</button>
-        </form>
-      </section>
-
-      <section className="panel schedule-table-panel">
-        <div className="panel-title-row">
-          <div>
-            <h2>Escala cadastrada</h2>
-            <span className="count-badge">{monthSchedules.length} registro{monthSchedules.length === 1 ? '' : 's'}</span>
-          </div>
-
-          <div className="filter-row">
-            <button type="button" className="light-button" onClick={() => setForm(prev => ({ ...prev, shift_date: getDateFromMonth(selectedMonth, 1) }))}>Usar mês</button>
-          </div>
-        </div>
-
-        <div className="schedule-calendar-strip no-print">
-          {monthDays.map(day => {
-            const count = coverageByDay.get(day.dateKey) || 0
-            return (
-              <button
-                type="button"
-                key={day.dateKey}
-                className={count > 0 ? 'has-scale' : ''}
-                onClick={() => setForm(prev => ({ ...prev, shift_date: day.dateKey }))}
-              >
-                <strong>{String(day.day).padStart(2, '0')}</strong>
-                <small>{count}</small>
-              </button>
-            )
-          })}
-        </div>
-
-        <div className="schedule-table schedule-table-with-checkbox">
-          <div className="schedule-head">
-            <span>Troca</span>
-            <span>Data</span>
-            <span>Maqueiro</span>
-            <span>Setor</span>
-            <span>Turno</span>
-            <span>Horário</span>
-            <span>Status</span>
-            <span>Ações</span>
-          </div>
-
-          {monthSchedules.length === 0 && <div className="empty-row">Nenhuma escala cadastrada para este mês.</div>}
-
-          {monthSchedules.map(schedule => {
-            const checkedForSwap = swapScheduleA === schedule.id || swapScheduleB === schedule.id
-            return (
-              <div className={`schedule-row ${checkedForSwap ? 'selected-for-swap' : ''}`} key={schedule.id}>
-                <span>
-                  <input type="checkbox" checked={checkedForSwap} onChange={() => chooseScheduleForSwap(schedule.id)} />
-                </span>
-                <span>{formatDateOnly(schedule.shift_date)}</span>
-                <strong>{schedule.maqueiro_name}</strong>
-                <span>{schedule.sector_name}</span>
-                <span>{formatValue(schedule.shift_name)}</span>
-                <span>{String(schedule.start_time || '').slice(0, 5)} às {String(schedule.end_time || '').slice(0, 5)}</span>
-                <span><StatusPill value={schedule.active === false ? 'CANCELADO' : 'DISPONIVEL'} /></span>
-                <span className="schedule-actions">
-                  <button type="button" className="small light-button" onClick={() => editSchedule(schedule)}>Editar</button>
-                  <button type="button" className="small danger" onClick={() => deleteSchedule(schedule)} disabled={saving}>Remover</button>
-                </span>
-              </div>
-            )
-          })}
-        </div>
-      </section>
-    </>
-  )
-}
-
 function App() {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
@@ -5317,7 +4731,6 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [calls, setCalls] = useState([])
   const [maqueiros, setMaqueiros] = useState([])
-  const [schedules, setSchedules] = useState([])
   const [employees, setEmployees] = useState([])
   const [dashboardStats, setDashboardStats] = useState(null)
   const [sectors, setSectors] = useState([])
@@ -5342,7 +4755,6 @@ function App() {
         setProfile(null)
         setCalls([])
         setMaqueiros([])
-        setSchedules([])
         setEmployees([])
         setDashboardStats(null)
         setSectors([])
@@ -5408,7 +4820,6 @@ function App() {
     await Promise.all([
       loadCalls(),
       loadMaqueiros(),
-      loadSchedules(),
       loadEmployees(),
       loadDashboardStats(),
       loadSectors()
@@ -5517,36 +4928,6 @@ function App() {
   }
 
 
-
-  async function loadSchedules() {
-    const { data, error: schedulesError } = await supabase
-      .from('maqueiro_monthly_schedules')
-      .select(`
-        id,
-        maqueiro_id,
-        sector_id,
-        shift_date,
-        shift_name,
-        start_time,
-        end_time,
-        notes,
-        active,
-        created_at,
-        updated_at,
-        maqueiro:maqueiro_id(id, full_name, email),
-        sector:sector_id(id, name)
-      `)
-      .order('shift_date', { ascending: true })
-      .order('start_time', { ascending: true })
-
-    if (schedulesError) {
-      console.warn('Tabela de escala ainda não está disponível. Rode o SQL 13_escala_maqueiros.sql:', schedulesError.message)
-      setSchedules([])
-      return
-    }
-
-    setSchedules(data || [])
-  }
 
   async function loadEmployees() {
     const { data, error: functionError } = await supabase.functions.invoke('coordinator-admin-users', {
@@ -5709,19 +5090,6 @@ function App() {
       )
       .subscribe()
 
-    const schedulesChannel = supabase
-      .channel('coordinator-schedules-auto-refresh')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'maqueiro_monthly_schedules'
-        },
-        refresh
-      )
-      .subscribe()
-
     const settingsChannel = supabase
       .channel('coordinator-settings-sync')
       .on(
@@ -5768,7 +5136,6 @@ function App() {
       supabase.removeChannel(callsChannel)
       supabase.removeChannel(maqueiroStatusChannel)
       supabase.removeChannel(sectorsChannel)
-      supabase.removeChannel(schedulesChannel)
       supabase.removeChannel(settingsChannel)
       supabase.removeChannel(auditChannel)
     }
@@ -6249,19 +5616,6 @@ function App() {
               refreshData={refreshData}
               loading={loading}
               registerAudit={registerAudit}
-            />
-          )}
-
-          {activePage === 'schedule' && (
-            <SchedulePage
-              schedules={schedules}
-              maqueiros={maqueiros}
-              sectors={sectors}
-              profile={profile}
-              refreshData={refreshData}
-              registerAudit={registerAudit}
-              setGlobalSuccess={setSuccess}
-              setGlobalError={setError}
             />
           )}
 
