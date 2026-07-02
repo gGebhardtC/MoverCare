@@ -1,0 +1,761 @@
+/* ─── DARK MODE COMPLETO ────────────────────────────────────────────── */
+/* Sobrescreve todas as variaveis --mc-* quando em modo escuro */
+
+.coord-shell--dark {
+  /* ─── BG & SURFACE ──────────────────────────────────────────────── */
+  --mc-bg:         #0a1118;
+  --mc-surface:    #111921;
+  --mc-surface-soft: #161f2b;
+
+  /* ─── TEXT ──────────────────────────────────────────────────────── */
+  --mc-navy:       #e8f0f8;
+  --mc-soft:       #b0c4d8;
+  --mc-muted:      #6b8299;
+
+  /* ─── ACCENT ────────────────────────────────────────────────────── */
+  --mc-cyan:       #22d3ee;
+  --mc-cyan-h:     #06b6d4;
+  --mc-glow:       rgba(34,211,238,0.12);
+
+  /* ─── BORDER ────────────────────────────────────────────────────── */
+  --mc-border:     #1e2d3d;
+  --mc-border:     #1e2d3d;
+
+  /* ─── SHADOWS ───────────────────────────────────────────────────── */
+  --mc-shadow-xs:  0 1px 3px rgba(0,0,0,0.2);
+  --mc-shadow-sm:  0 2px 12px rgba(0,0,0,0.25);
+  --mc-shadow-md:  0 6px 28px rgba(0,0,0,0.35);
+}
+
+/* ─── BODY ──────────────────────────────────────────────────────────── */
+.coord-shell--dark body,
+.coord-shell--dark {
+  background: var(--mc-bg) !important;
+  color: var(--mc-navy) !important;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────────── */
+.coord-shell--dark .sidebar {
+  background: #0d1520 !important;
+  border-right-color: #1a2636 !important;
+}
+
+.coord-shell--dark .sidebar-nav button {
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .sidebar-nav button:hover {
+  background: rgba(34,211,238,0.08) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .sidebar-nav button.active {
+  background: rgba(34,211,238,0.12) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .sidebar-bottom {
+  border-color: #1a2636 !important;
+  background: rgba(34,211,238,0.04) !important;
+}
+
+.coord-shell--dark .sidebar-bottom strong {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .sidebar-logout-btn {
+  background: rgba(220,38,38,0.08) !important;
+  border-color: rgba(220,38,38,0.2) !important;
+  color: #f87171 !important;
+}
+
+.coord-shell--dark .sidebar-logout-btn:hover {
+  background: rgba(220,38,38,0.15) !important;
+}
+
+/* ─── HEADER ────────────────────────────────────────────────────────── */
+.coord-shell--dark .mc-header {
+  background: transparent !important;
+}
+
+.coord-shell--dark .mc-header-title {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-header-subtitle {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-header-user {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-header-user-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-header-user-info span {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-header-avatar {
+  background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(6,182,212,0.2)) !important;
+  color: var(--mc-cyan) !important;
+  border-color: rgba(34,211,238,0.2) !important;
+}
+
+.coord-shell--dark .mc-header-logout {
+  background: transparent !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-header-logout:hover {
+  background: rgba(220,38,38,0.1) !important;
+  border-color: rgba(220,38,38,0.3) !important;
+  color: #f87171 !important;
+}
+
+/* ─── CONTENT ───────────────────────────────────────────────────────── */
+.coord-shell--dark .content {
+  background: var(--mc-bg) !important;
+}
+
+.coord-shell--dark .page {
+  background: transparent !important;
+}
+
+/* ─── PANELS ────────────────────────────────────────────────────────── */
+.coord-shell--dark .panel,
+.coord-shell--dark .mc-calls-filters-panel,
+.coord-shell--dark .mc-new-call-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+}
+
+.coord-shell--dark .panel-title-row {
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .panel-title-row h2,
+.coord-shell--dark .mc-calls-list-header h2,
+.coord-shell--dark .mc-new-call-header h2 {
+  color: var(--mc-navy) !important;
+}
+
+/* ─── METRICS ───────────────────────────────────────────────────────── */
+.coord-shell--dark .metric-card {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .metric-card span {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .metric-card strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .metric-card small {
+  color: var(--mc-soft) !important;
+}
+
+/* ─── FORMS ─────────────────────────────────────────────────────────── */
+.coord-shell--dark input,
+.coord-shell--dark select,
+.coord-shell--dark textarea {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark input::placeholder,
+.coord-shell--dark textarea::placeholder {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark input:focus,
+.coord-shell--dark select:focus,
+.coord-shell--dark textarea:focus {
+  border-color: var(--mc-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.15) !important;
+}
+
+.coord-shell--dark label {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-new-call-group small {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────────────── */
+.coord-shell--dark button:not(.sidebar-nav button):not(.mc-loading-dot) {
+  background: var(--mc-surface) !important;
+  color: var(--mc-navy) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark button:not(.sidebar-nav button):not(.mc-loading-dot):hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-calls-view-all,
+.coord-shell--dark .mc-call-action-btn,
+.coord-shell--dark .mc-new-call-btn-secondary {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-calls-view-all:hover,
+.coord-shell--dark .mc-call-action-btn:hover,
+.coord-shell--dark .mc-new-call-btn-secondary:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-call-action-btn.danger,
+.coord-shell--dark .mc-new-call-btn-secondary.danger {
+  border-color: rgba(248,113,113,0.3) !important;
+  color: #f87171 !important;
+}
+
+.coord-shell--dark .mc-calls-clear-btn {
+  color: var(--mc-cyan) !important;
+}
+
+/* ─── CALL CARDS ────────────────────────────────────────────────────── */
+.coord-shell--dark .mc-call-card {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-call-card:hover {
+  border-color: rgba(34,211,238,0.3) !important;
+}
+
+.coord-shell--dark .mc-call-card.expanded {
+  border-color: rgba(34,211,238,0.4) !important;
+}
+
+.coord-shell--dark .mc-call-card-main {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-call-number {
+  background: rgba(34,211,238,0.1) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-call-card-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-call-card-info small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-call-time {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-call-chevron {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-call-card-details {
+  border-top-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-call-detail-item span {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-call-detail-item strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-call-observation {
+  background: rgba(34,211,238,0.04) !important;
+}
+
+.coord-shell--dark .mc-call-observation span {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-call-observation p {
+  color: var(--mc-soft) !important;
+}
+
+/* ─── STATUS PILLS ──────────────────────────────────────────────────── */
+.coord-shell--dark .status-pill.ok {
+  background: rgba(16,185,129,0.15) !important;
+  color: #34d399 !important;
+}
+
+.coord-shell--dark .status-pill.info {
+  background: rgba(34,211,238,0.15) !important;
+  color: #22d3ee !important;
+}
+
+.coord-shell--dark .status-pill.warn {
+  background: rgba(245,158,11,0.15) !important;
+  color: #fbbf24 !important;
+}
+
+.coord-shell--dark .status-pill.muted {
+  background: rgba(100,116,139,0.15) !important;
+  color: #94a3b8 !important;
+}
+
+.coord-shell--dark .danger-soft {
+  background: rgba(239,68,68,0.15) !important;
+  color: #f87171 !important;
+}
+
+.coord-shell--dark .warning-soft {
+  background: rgba(245,158,11,0.15) !important;
+  color: #fbbf24 !important;
+}
+
+.coord-shell--dark .success-soft {
+  background: rgba(16,185,129,0.15) !important;
+  color: #34d399 !important;
+}
+
+.coord-shell--dark .neutral-soft {
+  background: rgba(100,116,139,0.15) !important;
+  color: #94a3b8 !important;
+}
+
+/* ─── FILTERS ───────────────────────────────────────────────────────── */
+.coord-shell--dark .mc-calls-filters-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-calls-filters-header h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-search {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-search::placeholder {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-calls-select {
+  background: var(--mc-surface-soft) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+/* ─── STATS ─────────────────────────────────────────────────────────── */
+.coord-shell--dark .mc-calls-stat {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-calls-stat-value {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-stat-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-calls-stat--danger .mc-calls-stat-value {
+  color: #f87171 !important;
+}
+
+.coord-shell--dark .mc-calls-count {
+  background: rgba(34,211,238,0.1) !important;
+  color: var(--mc-cyan) !important;
+}
+
+/* ─── PAGINATION ────────────────────────────────────────────────────── */
+.coord-shell--dark .mc-calls-pagination {
+  border-top-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-calls-page-btn {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-page-btn:hover:not(:disabled) {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-calls-page-num {
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-calls-page-num:hover {
+  background: rgba(34,211,238,0.08) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-calls-page-num.active {
+  background: var(--mc-cyan) !important;
+  color: #0a1118 !important;
+}
+
+/* ─── NEW CALL FORM ─────────────────────────────────────────────────── */
+.coord-shell--dark .mc-new-call-check {
+  background: rgba(34,211,238,0.04) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-new-call-check:hover {
+  border-color: rgba(34,211,238,0.3) !important;
+  background: rgba(34,211,238,0.08) !important;
+}
+
+.coord-shell--dark .mc-new-call-check span {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-new-call-assignment {
+  background: rgba(34,211,238,0.04) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-new-call-assignment-header h3 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-new-call-assignment-header small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-new-call-maqueiro-card {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-new-call-maqueiro-card.selected {
+  border-color: var(--mc-cyan) !important;
+  background: rgba(34,211,238,0.08) !important;
+}
+
+.coord-shell--dark .mc-new-call-maqueiro-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-new-call-maqueiro-info small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-new-call-actions {
+  border-top-color: var(--mc-border) !important;
+}
+
+/* ─── SECTOR MAP ────────────────────────────────────────────────────── */
+.coord-shell--dark .sector-map-node {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .sector-map-node strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .sector-map-node small {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── SKELETON LOADING ──────────────────────────────────────────────── */
+.coord-shell--dark .mc-skeleton {
+  background: linear-gradient(90deg, #1a2636 25%, #1e2d3d 50%, #1a2636 75%) !important;
+}
+
+.coord-shell--dark .mc-skeleton-header,
+.coord-shell--dark .mc-skeleton-metric,
+.coord-shell--dark .mc-skeleton-panel,
+.coord-shell--dark .mc-skeleton-sidebar-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+/* ─── LOADING SCREEN ────────────────────────────────────────────────── */
+.coord-shell--dark .mc-loading {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34,211,238,0.06), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(6,182,212,0.04), transparent 40%),
+    linear-gradient(135deg, #0a1118 0%, #0d1520 50%, #111921 100%) !important;
+}
+
+.coord-shell--dark .mc-loading-card {
+  background: rgba(17,25,33,0.9) !important;
+  border-color: rgba(34,211,238,0.15) !important;
+}
+
+.coord-shell--dark .mc-loading-title {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-loading-subtitle {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── LOGIN ─────────────────────────────────────────────────────────── */
+.coord-shell--dark .login-page {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34,211,238,0.06), transparent 40%),
+    linear-gradient(135deg, #0a1118 0%, #0d1520 50%, #111921 100%) !important;
+}
+
+.coord-shell--dark .login-card {
+  background: rgba(17,25,33,0.9) !important;
+  border-color: rgba(34,211,238,0.15) !important;
+}
+
+.coord-shell--dark .login-card h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .login-card p {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── ERROR / SUCCESS ───────────────────────────────────────────────── */
+.coord-shell--dark .error {
+  background: rgba(220,38,38,0.1) !important;
+  border-color: rgba(248,113,113,0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.coord-shell--dark .success {
+  background: rgba(16,185,129,0.1) !important;
+  border-color: rgba(52,211,153,0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+.coord-shell--dark .floating-error {
+  background: rgba(220,38,38,0.15) !important;
+  border-color: rgba(248,113,113,0.25) !important;
+  color: #fca5a5 !important;
+}
+
+/* ─── EMPTY ROWS ────────────────────────────────────────────────────── */
+.coord-shell--dark .empty-row,
+.coord-shell--dark .empty-side {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── MOBILE ────────────────────────────────────────────────────────── */
+.coord-shell--dark .mobile-brand {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mobile-tabs {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mobile-tabs button {
+  background: var(--mc-surface-soft) !important;
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mobile-tabs button.active {
+  background: var(--mc-cyan) !important;
+  color: #0a1118 !important;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────────── */
+.coord-shell--dark ::-webkit-scrollbar-track {
+  background: var(--mc-bg) !important;
+}
+
+.coord-shell--dark ::-webkit-scrollbar-thumb {
+  background: var(--mc-border) !important;
+}
+
+.coord-shell--dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--mc-cyan) !important;
+}
+
+/* ─── BRAND LOGO ────────────────────────────────────────────────────── */
+.coord-shell--dark .brand-logo-text {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .brand-logo-text em {
+  color: var(--mc-cyan) !important;
+}
+
+/* ─── HEADER BELL ───────────────────────────────────────────────────── */
+.coord-shell--dark .mc-header-bell {
+  border-color: var(--mc-border) !important;
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-header-bell:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+  background: rgba(34,211,238,0.08) !important;
+}
+
+/* ─── QUICK CARDS ───────────────────────────────────────────────────── */
+.coord-shell--dark .quick-card-row button {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .quick-card-row button:hover {
+  border-color: rgba(34,211,238,0.3) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+}
+
+.coord-shell--dark .quick-card-row small {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── SECTOR MAP CARDS ──────────────────────────────────────────────── */
+.coord-shell--dark .mc-map-stat {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-map-stat-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-map-stat-value {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-map-stat-sub {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-map-main-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-map-panel-header h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-sector-card {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-sector-card:hover {
+  border-color: rgba(34,211,238,0.3) !important;
+}
+
+.coord-shell--dark .mc-sector-card-name {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-sector-card-meta {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-sector-card-index {
+  background: rgba(34,211,238,0.1) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-sector-card-metric {
+  background: rgba(34,211,238,0.08) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-map-detail-panel {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-map-detail-panel h2 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-detail-status {
+  background: rgba(34,211,238,0.06) !important;
+}
+
+.coord-shell--dark .mc-detail-status-name {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-detail-item-label {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-detail-item-value {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-detail-section h3 {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-detail-list-item {
+  background: rgba(34,211,238,0.04) !important;
+}
+
+.coord-shell--dark .mc-detail-list-item-avatar {
+  background: rgba(34,211,238,0.12) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-detail-list-item-info strong {
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-detail-list-item-info small {
+  color: var(--mc-muted) !important;
+}
+
+.coord-shell--dark .mc-detail-empty {
+  color: var(--mc-muted) !important;
+}
+
+/* ─── MAP PAGINATION ────────────────────────────────────────────────── */
+.coord-shell--dark .mc-map-pagination {
+  border-top-color: var(--mc-border) !important;
+}
+
+.coord-shell--dark .mc-map-page-btn {
+  background: var(--mc-surface) !important;
+  border-color: var(--mc-border) !important;
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-map-page-btn:hover:not(:disabled) {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+}
+
+.coord-shell--dark .mc-map-page-num {
+  color: var(--mc-soft) !important;
+}
+
+.coord-shell--dark .mc-map-page-num:hover {
+  background: rgba(34,211,238,0.08) !important;
+  color: var(--mc-navy) !important;
+}
+
+.coord-shell--dark .mc-map-page-num.active {
+  background: var(--mc-cyan) !important;
+  color: #0a1118 !important;
+}

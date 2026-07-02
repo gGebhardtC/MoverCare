@@ -8,6 +8,13 @@ import logoTopo from './assets/logo_topo.png'
 import fluxoTransporteHospitalar from './assets/fluxo_de_transporte_hospitalar.png'
 import './styles.css'
 import './styles/loading-spinner-v37.css'
+import './styles/loading-premium.css'
+import './styles/calls-page-premium.css'
+import './styles/call-card-premium.css'
+import './styles/new-call-premium.css'
+import './styles/sector-map-premium.css'
+import './styles/sidebar-logout.css'
+import './styles/dark-mode-complete.css'
 import './styles/logout-v35.css'
 import './styles/profile-page-v27.css'
 import './styles/sector-map-v40.css'
@@ -29,8 +36,10 @@ import {
   Menu,
   Package,
   RefreshCw,
+  Settings,
   ShieldCheck,
   Stethoscope,
+  User,
   UsersRound,
   SquarePlus,
   Accessibility,
@@ -46,10 +55,10 @@ const PAGES = [
   { id: 'schedule', label: 'Escala', mark: <FileClock size={24} /> },
   { id: 'employees', label: 'Funcionários', mark: <UsersRound size={24} /> },
   { id: 'map', label: 'Mapa', mark: <LocateFixed size={24} /> },
-  { id: 'sectors', label: 'Setores', mark: '▦' },
+  { id: 'sectors', label: 'Setores', mark: <Building2 size={24} /> },
   { id: 'qrcodes', label: 'QR Codes', mark: <ScanQrCode size={24} /> },
-  { id: 'settings', label: 'Configurações', mark: '⚙' },
-  { id: 'profile', label: 'Perfil', mark: '👤' }
+  { id: 'settings', label: 'Configurações', mark: <Settings size={24} /> },
+  { id: 'profile', label: 'Perfil', mark: <User size={24} /> }
 ]
 
 const ACTIVE_STATUSES = [
@@ -338,7 +347,7 @@ function slugQrToken(name) {
 function BrandLogo() {
   return (
     <div className="brand-logo">
-      <img src={logoTopo} alt="MoverCare" className="brand-logo-img" />
+      <span className="brand-logo-text">Mover<em>Care</em></span>
     </div>
   )
 }
@@ -478,23 +487,34 @@ function Login({ onLogged }) {
   )
 }
 
-function PageHeader({ title, subtitle, profile, right }) {
+function PageHeader({ title, subtitle, profile, right, onLogout }) {
   return (
-    <header className="content-header no-print">
-      <div>
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
+    <header className="mc-header no-print">
+      <div className="mc-header-left">
+        <h1 className="mc-header-title">{title}</h1>
+        {subtitle && <p className="mc-header-subtitle">{subtitle}</p>}
       </div>
 
-      <div className="header-right">
-        {right}
-        <div className="bell-dot" />
-        <div className="user-chip">
-          <div className="user-avatar">{String(profile?.full_name || 'C').slice(0, 1).toUpperCase()}</div>
-          <div>
+      <div className="mc-header-right">
+        {right && <div className="mc-header-actions">{right}</div>}
+
+        <div className="mc-header-user">
+          <div className="mc-header-avatar">
+            {String(profile?.full_name || 'C').slice(0, 1).toUpperCase()}
+          </div>
+          <div className="mc-header-user-info">
             <strong>{profile?.full_name || 'Coordenador'}</strong>
             <span>{profile?.role || 'COORDENADOR'}</span>
           </div>
+          {onLogout && (
+            <button type="button" className="mc-header-logout" onClick={onLogout} title="Sair do painel">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
     </header>
@@ -584,36 +604,94 @@ function buildSectorMapItems(sectors, maqueiros, calls) {
 }
 
 function SectorMapVisual({ sectors, maqueiros, calls, compact = false, onSelectSector }) {
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = compact ? 3 : 9
   const items = buildSectorMapItems(sectors, maqueiros, calls)
 
+  const totalPages = Math.ceil(items.length / itemsPerPage)
+  const paginatedItems = items.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  )
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [items.length])
+
   if (items.length === 0) {
-    return <div className="empty-row">Nenhum setor cadastrado.</div>
+    return <div className="mc-detail-empty">Nenhum setor cadastrado.</div>
   }
 
   return (
-    <div className={compact ? 'dynamic-sector-map compact' : 'dynamic-sector-map'}>
-      {items.map(item => (
-        <button
-          type="button"
-          key={item.sector.id}
-          className={`sector-map-node ${item.tone}`}
-          onClick={() => onSelectSector?.(item.sector)}
-          title={item.sector.name}
-        >
-          <span className="sector-node-index">{String(item.index + 1).padStart(2, '0')}</span>
+    <div>
+      <div className={compact ? 'mc-sector-grid compact' : 'mc-sector-grid'}>
+        {paginatedItems.map(item => (
+          <button
+            type="button"
+            key={item.sector.id}
+            className="mc-sector-card"
+            onClick={() => onSelectSector?.(item.sector)}
+            title={item.sector.name}
+          >
+            <div className="mc-sector-card-header">
+              <span className="mc-sector-card-index">{String(item.index + 1).padStart(2, '0')}</span>
+              <span className={`mc-sector-card-status ${item.tone}`} />
+            </div>
 
-          <strong>{item.sector.name}</strong>
+            <h3 className="mc-sector-card-name">{item.sector.name}</h3>
 
-          <small>
-            {item.maqueirosHere.length} maqueiro{item.maqueirosHere.length === 1 ? '' : 's'} • {item.callsHere.length} chamado{item.callsHere.length === 1 ? '' : 's'}
-          </small>
+            <div className="mc-sector-card-meta">
+              <span className="mc-sector-card-meta-item">{item.maqueirosHere.length} maqueiro{item.maqueirosHere.length === 1 ? '' : 's'}</span>
+              <span className="mc-sector-card-meta-item">{item.callsHere.length} chamado{item.callsHere.length === 1 ? '' : 's'}</span>
+            </div>
 
-          <div className="sector-node-metrics">
-            <span>Aguardando {item.waitingCalls.length}</span>
-            <span>Em rota {item.inTransitCalls.length}</span>
+            <div className="mc-sector-card-metrics">
+              {item.waitingCalls.length > 0 && (
+                <span className="mc-sector-card-metric">Aguardando {item.waitingCalls.length}</span>
+              )}
+              {item.inTransitCalls.length > 0 && (
+                <span className="mc-sector-card-metric">Em rota {item.inTransitCalls.length}</span>
+              )}
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <div className="mc-map-pagination">
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div className="mc-map-page-numbers">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+              <button
+                key={page}
+                className={`mc-map-page-num ${currentPage === page ? 'active' : ''}`}
+                onClick={() => setCurrentPage(page)}
+              >
+                {page}
+              </button>
+            ))}
           </div>
-        </button>
-      ))}
+
+          <button
+            className="mc-map-page-btn"
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+      )}
     </div>
   )
 }
@@ -633,7 +711,7 @@ function SectorMapPage({ sectors, maqueiros, calls, profile, onNavigate }) {
     <>
       <PageHeader
         title="Mapa de Setores"
-        subtitle="Visão operacional em tempo real por setor"
+        subtitle="Visao operacional em tempo real por setor"
         profile={profile}
         right={
           <button type="button" onClick={() => onNavigate('sectors')}>
@@ -642,20 +720,33 @@ function SectorMapPage({ sectors, maqueiros, calls, profile, onNavigate }) {
         }
       />
 
-      <section className="sector-map-summary-row">
-        <MetricCard label="Setores ativos" value={sectors.length} sub="malha operacional" tone="teal" />
-        <MetricCard label="Setores com fila" value={sectorsWithQueue} sub="chamados ativos" tone="amber" />
-        <MetricCard label="Maqueiros disponíveis" value={availableMaqueiros} sub="prontos para receber" tone="teal" />
-        <MetricCard label="Chamados ativos" value={totalActive} sub="no mapa agora" tone="blue" />
+      <section className="mc-map-summary">
+        <div className="mc-map-stat">
+          <span className="mc-map-stat-label">Setores ativos</span>
+          <span className="mc-map-stat-value">{sectors.length}</span>
+          <span className="mc-map-stat-sub">malha operacional</span>
+        </div>
+        <div className="mc-map-stat">
+          <span className="mc-map-stat-label">Setores com fila</span>
+          <span className="mc-map-stat-value">{sectorsWithQueue}</span>
+          <span className="mc-map-stat-sub">chamados ativos</span>
+        </div>
+        <div className="mc-map-stat">
+          <span className="mc-map-stat-label">Maqueiros disponiveis</span>
+          <span className="mc-map-stat-value">{availableMaqueiros}</span>
+          <span className="mc-map-stat-sub">prontos para receber</span>
+        </div>
+        <div className="mc-map-stat">
+          <span className="mc-map-stat-label">Chamados ativos</span>
+          <span className="mc-map-stat-value">{totalActive}</span>
+          <span className="mc-map-stat-sub">no mapa agora</span>
+        </div>
       </section>
 
-      <section className="sector-map-layout">
-        <article className="panel sector-map-main-panel">
-          <div className="panel-title-row">
-            <div>
-              <h2>Mapa operacional</h2>
-              <span className="count-badge">Atualização automática</span>
-            </div>
+      <section className="mc-map-layout">
+        <article className="mc-map-main-panel">
+          <div className="mc-map-panel-header">
+            <h2>Mapa operacional</h2>
           </div>
 
           <SectorMapVisual
@@ -666,62 +757,75 @@ function SectorMapPage({ sectors, maqueiros, calls, profile, onNavigate }) {
           />
         </article>
 
-        <aside className="panel sector-map-detail-panel">
+        <aside className="mc-map-detail-panel">
           <h2>Detalhes do setor</h2>
 
-          {!selectedItem && <div className="empty-row">Selecione um setor no mapa.</div>}
+          {!selectedItem && <div className="mc-detail-empty">Selecione um setor no mapa.</div>}
 
           {selectedItem && (
             <>
-              <div className={`sector-detail-status ${selectedItem.tone}`}>
-                <strong>{selectedItem.sector.name}</strong>
-                <span>{selectedItem.tone === 'danger' ? 'Atenção' : selectedItem.tone === 'warning' ? 'Em movimento' : 'Estável'}</span>
+              <div className="mc-detail-status">
+                <span className="mc-detail-status-name">{selectedItem.sector.name}</span>
+                <span className={`mc-detail-status-label ${selectedItem.tone}`}>
+                  {selectedItem.tone === 'danger' ? 'Atencao' : selectedItem.tone === 'warning' ? 'Em movimento' : 'Estavel'}
+                </span>
               </div>
 
-              <div className="sector-detail-grid">
-                <div>
-                  <small>Maqueiros no setor</small>
-                  <strong>{selectedItem.maqueirosHere.length}</strong>
+              <div className="mc-detail-grid">
+                <div className="mc-detail-item">
+                  <span className="mc-detail-item-label">Maqueiros</span>
+                  <span className="mc-detail-item-value">{selectedItem.maqueirosHere.length}</span>
                 </div>
-
-                <div>
-                  <small>Chamados ativos</small>
-                  <strong>{selectedItem.callsHere.length}</strong>
+                <div className="mc-detail-item">
+                  <span className="mc-detail-item-label">Chamados</span>
+                  <span className="mc-detail-item-value">{selectedItem.callsHere.length}</span>
                 </div>
-
-                <div>
-                  <small>Aguardando</small>
-                  <strong>{selectedItem.waitingCalls.length}</strong>
+                <div className="mc-detail-item">
+                  <span className="mc-detail-item-label">Aguardando</span>
+                  <span className="mc-detail-item-value">{selectedItem.waitingCalls.length}</span>
                 </div>
-
-                <div>
-                  <small>Urgentes/críticos</small>
-                  <strong>{selectedItem.urgentCalls.length}</strong>
+                <div className="mc-detail-item">
+                  <span className="mc-detail-item-label">Urgentes</span>
+                  <span className="mc-detail-item-value">{selectedItem.urgentCalls.length}</span>
                 </div>
               </div>
 
-              <div className="sector-detail-list">
+              <div className="mc-detail-section">
                 <h3>Maqueiros</h3>
-                {selectedItem.maqueirosHere.length === 0 && <small>Nenhum maqueiro localizado neste setor.</small>}
-                {selectedItem.maqueirosHere.map(maqueiro => (
-                  <div key={maqueiro.id}>
-                    <span className="mini-avatar">{String(maqueiro.full_name || 'M').slice(0, 1).toUpperCase()}</span>
-                    <strong>{maqueiro.full_name}</strong>
-                    <StatusPill value={maqueiro.status || 'SEM_STATUS'} />
-                  </div>
-                ))}
+                <div className="mc-detail-list">
+                  {selectedItem.maqueirosHere.length === 0 && (
+                    <div className="mc-detail-empty">Nenhum maqueiro neste setor.</div>
+                  )}
+                  {selectedItem.maqueirosHere.map(maqueiro => (
+                    <div key={maqueiro.id} className="mc-detail-list-item">
+                      <div className="mc-detail-list-item-avatar">
+                        {String(maqueiro.full_name || 'M').slice(0, 1).toUpperCase()}
+                      </div>
+                      <div className="mc-detail-list-item-info">
+                        <strong>{maqueiro.full_name}</strong>
+                      </div>
+                      <StatusPill value={maqueiro.status || 'SEM_STATUS'} />
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="sector-detail-list">
-                <h3>Chamados relacionados</h3>
-                {selectedItem.callsHere.length === 0 && <small>Nenhum chamado ativo relacionado a este setor.</small>}
-                {selectedItem.callsHere.slice(0, 6).map(call => (
-                  <div key={call.id}>
-                    <strong>#{call.number}</strong>
-                    <small>{call.origin?.name || '-'} → {call.destination?.name || '-'}</small>
-                    <StatusPill value={call.status} />
-                  </div>
-                ))}
+              <div className="mc-detail-section">
+                <h3>Chamados</h3>
+                <div className="mc-detail-list">
+                  {selectedItem.callsHere.length === 0 && (
+                    <div className="mc-detail-empty">Nenhum chamado ativo.</div>
+                  )}
+                  {selectedItem.callsHere.slice(0, 5).map(call => (
+                    <div key={call.id} className="mc-detail-list-item">
+                      <div className="mc-detail-list-item-info">
+                        <strong>#{call.number}</strong>
+                        <small>{call.origin?.name || '-'} → {call.destination?.name || '-'}</small>
+                      </div>
+                      <StatusPill value={call.status} />
+                    </div>
+                  ))}
+                </div>
               </div>
             </>
           )}
@@ -780,163 +884,160 @@ function SectorQrCard({ sector }) {
   )
 }
 
+function CallRowCompact({ call, maqueiros, onOpenDetails, onCancelCall, loading }) {
+  const [expanded, setExpanded] = useState(false)
+  const sla = getCallSla(call)
+  const canCancelCall = !['CONCLUIDO', 'CANCELADO'].includes(call.status)
+
+  return (
+    <article className={`mc-call-card ${expanded ? 'expanded' : ''}`}>
+      <div className="mc-call-card-main" onClick={() => setExpanded(!expanded)}>
+        <div className="mc-call-card-left">
+          <span className="mc-call-number">#{call.number}</span>
+          <div className="mc-call-card-info">
+            <strong>{call.patient_code || 'Paciente nao informado'}</strong>
+            <small>{call.origin?.name || '-'} → {call.destination?.name || '-'}</small>
+          </div>
+        </div>
+
+        <div className="mc-call-card-right">
+          <StatusPill value={call.status} />
+          <span className="mc-call-time">{formatDateTime(call.created_at)}</span>
+          <svg className={`mc-call-chevron ${expanded ? 'rotated' : ''}`} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+
+      {expanded && (
+        <div className="mc-call-card-details">
+          <div className="mc-call-details-grid">
+            <div className="mc-call-detail-item">
+              <span>Maqueiro</span>
+              <strong>{call.maqueiro?.full_name || 'Nao atribuido'}</strong>
+            </div>
+            <div className="mc-call-detail-item">
+              <span>Tipo</span>
+              <strong>{formatValue(call.transport_type)}</strong>
+            </div>
+            <div className="mc-call-detail-item">
+              <span>Prioridade</span>
+              <SoftPill tone={priorityClass(call.priority)}>{formatValue(call.priority)}</SoftPill>
+            </div>
+            <div className="mc-call-detail-item">
+              <span>Risco</span>
+              <SoftPill tone={riskClass(call.risk)}>{formatValue(call.risk)}</SoftPill>
+            </div>
+            <div className="mc-call-detail-item">
+              <span>SLA</span>
+              <SoftPill tone={sla.deadlineTone}>{sla.deadlineStatus}</SoftPill>
+            </div>
+            <div className="mc-call-detail-item">
+              <span>Tempo total</span>
+              <strong>{formatSeconds(sla.totalSeconds)}</strong>
+            </div>
+          </div>
+
+          {call.observation && (
+            <div className="mc-call-observation">
+              <span>Observacao</span>
+              <p>{call.observation}</p>
+            </div>
+          )}
+
+          <div className="mc-call-actions">
+            <button type="button" className="mc-call-action-btn" onClick={(e) => { e.stopPropagation(); onOpenDetails?.(call.id) }}>
+              Ver detalhes completos
+            </button>
+            {canCancelCall && (
+              <button type="button" className="mc-call-action-btn danger" onClick={(e) => { e.stopPropagation(); onCancelCall?.(call) }} disabled={loading}>
+                Cancelar
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </article>
+  )
+}
+
 function CallRows({ calls, maqueiros, selectedMaqueiroByCall, setSelectedMaqueiroByCall, reassignCall, loading, compact, onOpenDetails, onCancelCall }) {
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = compact ? 5 : 10
+
+  const totalPages = Math.ceil(calls.length / itemsPerPage)
+  const paginatedCalls = calls.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  )
+
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [calls.length])
+
   return (
     <div className={`sla-call-list ${compact ? 'compact' : ''}`}>
       {calls.length === 0 && <div className="empty-row">Nenhum chamado encontrado.</div>}
 
-      {calls.map(call => {
-        const availableMaqueiros = maqueiros.filter(m => (
-          m.status === 'DISPONIVEL' && m.id !== call.assigned_maqueiro_id
-        ))
+      {paginatedCalls.map(call => (
+        <CallRowCompact
+          key={call.id}
+          call={call}
+          maqueiros={maqueiros}
+          onOpenDetails={onOpenDetails}
+          onCancelCall={onCancelCall}
+          loading={loading}
+        />
+      ))}
 
-        const sla = getCallSla(call)
-        const canCancelCall = !['CONCLUIDO', 'CANCELADO'].includes(call.status)
+      {totalPages > 1 && (
+        <div className="mc-calls-pagination">
+          <button
+            className="mc-calls-page-btn"
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+          >
+            Anterior
+          </button>
 
-        return (
-          <article className="sla-call-card" key={call.id}>
-            <div className="sla-call-head">
-              <div>
-                <strong>#{call.number}</strong>
-                <span>{call.patient_code || 'Paciente não informado'}</span>
-              </div>
-
-              <div className="sla-call-badges">
-                <StatusPill value={call.status} />
-                <SoftPill tone={sla.deadlineTone}>{sla.deadlineStatus}</SoftPill>
-                <button type="button" className="call-details-chip" onClick={() => onOpenDetails?.(call.id)}>
-                  Detalhes
-                </button>
-                {canCancelCall && (
-                  <button type="button" className="call-cancel-chip" onClick={() => onCancelCall?.(call)} disabled={loading}>
-                    Cancelar
+          <div className="mc-calls-page-numbers">
+            {Array.from({ length: totalPages }, (_, i) => i + 1)
+              .filter(page => {
+                if (totalPages <= 5) return true
+                if (page === 1 || page === totalPages) return true
+                if (Math.abs(page - currentPage) <= 1) return true
+                return false
+              })
+              .reduce((acc, page, idx, arr) => {
+                if (idx > 0 && page - arr[idx - 1] > 1) acc.push('...')
+                acc.push(page)
+                return acc
+              }, [])
+              .map((page, idx) => (
+                page === '...' ? (
+                  <span key={`dots-${idx}`} className="mc-calls-page-dots">...</span>
+                ) : (
+                  <button
+                    key={page}
+                    className={`mc-calls-page-num ${currentPage === page ? 'active' : ''}`}
+                    onClick={() => setCurrentPage(page)}
+                  >
+                    {page}
                   </button>
-                )}
-              </div>
-            </div>
+                )
+              ))
+            }
+          </div>
 
-            <div className="sla-call-grid">
-              <div>
-                <small>Origem</small>
-                <strong>{call.origin?.name || '-'}</strong>
-              </div>
-
-              <div>
-                <small>Destino</small>
-                <strong>{call.destination?.name || '-'}</strong>
-              </div>
-
-              <div>
-                <small>Maqueiro</small>
-                <strong>{call.maqueiro?.full_name || 'Não atribuído'}</strong>
-              </div>
-
-              <div>
-                <small>Tipo</small>
-                <strong>{formatValue(call.transport_type)}</strong>
-              </div>
-
-              <div>
-                <small>Prioridade</small>
-                <SoftPill tone={priorityClass(call.priority)}>{formatValue(call.priority)}</SoftPill>
-              </div>
-
-              <div>
-                <small>Risco</small>
-                <SoftPill tone={riskClass(call.risk)}>{formatValue(call.risk)}</SoftPill>
-              </div>
-
-              <div>
-                <small>Criado</small>
-                <strong>{formatDateTime(call.created_at)}</strong>
-              </div>
-
-              <div>
-                <small>Atribuído</small>
-                <strong>{formatDateTime(call.assigned_at)}</strong>
-              </div>
-
-              <div>
-                <small>Prazo aceite</small>
-                <strong className={sla.deadlineTone === 'danger-soft' ? 'danger-text' : ''}>{formatDateTime(call.accept_deadline_at)}</strong>
-              </div>
-
-              <div>
-                <small>Aceito em</small>
-                <strong>{formatDateTime(call.accepted_at)}</strong>
-              </div>
-
-              <div>
-                <small>QR origem</small>
-                <strong>{formatDateTime(call.qr_origin_read_at)}</strong>
-              </div>
-
-              <div>
-                <small>QR destino / concluído</small>
-                <strong>{formatDateTime(call.completed_at || call.qr_destination_read_at)}</strong>
-              </div>
-            </div>
-
-            <div className="sla-time-grid">
-              <div>
-                <small>SLA aceite</small>
-                <strong>{formatSeconds(sla.acceptSeconds)}</strong>
-              </div>
-
-              <div>
-                <small>Até origem</small>
-                <strong>{formatSeconds(sla.toOriginSeconds)}</strong>
-              </div>
-
-              <div>
-                <small>Transporte</small>
-                <strong>{formatSeconds(sla.transportSeconds)}</strong>
-              </div>
-
-              <div>
-                <small>Tempo total</small>
-                <strong>{formatSeconds(sla.totalSeconds)}</strong>
-              </div>
-
-              <div>
-                <small>Timeouts</small>
-                <strong>{call.timeout_count ?? 0}</strong>
-              </div>
-            </div>
-
-            {call.observation && (
-              <div className="sla-observation">
-                <small>Observação</small>
-                <p>{call.observation}</p>
-              </div>
-            )}
-
-            {call.status === 'CANCELADO' && (
-              <div className="sla-observation cancel-observation">
-                <small>Motivo do cancelamento</small>
-                <p>{call.cancellation_reason || 'Motivo não informado.'}</p>
-                <small>Cancelado em {formatDateTime(call.cancelled_at)}</small>
-              </div>
-            )}
-
-            <div className="sla-action-row">
-              <select
-                value={selectedMaqueiroByCall[call.id] || ''}
-                onChange={(e) => setSelectedMaqueiroByCall(prev => ({ ...prev, [call.id]: e.target.value }))}
-              >
-                <option value="">{availableMaqueiros.length === 0 ? 'Sem maqueiro disponível' : 'Selecionar maqueiro'}</option>
-                {availableMaqueiros.map(m => (
-                  <option key={m.id} value={m.id}>{m.full_name}</option>
-                ))}
-              </select>
-
-              <button onClick={() => reassignCall(call.id)} disabled={loading || availableMaqueiros.length === 0}>
-                Reatribuir
-              </button>
-            </div>
-          </article>
-        )
-      })}
+          <button
+            className="mc-calls-page-btn"
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+          >
+            Proximo
+          </button>
+        </div>
+      )}
     </div>
   )
 }
@@ -1806,7 +1907,7 @@ function CoordinatorSettingsPage({
 }
 
 function OverviewPage(props) {
-  const { dashboardStats, counters, maqueiros, calls, sectors, coordinatorSettings, registerAudit, onNavigate, openCallDetails, profile, loading, refreshData, selectedMaqueiroByCall, setSelectedMaqueiroByCall, reassignCall } = props
+  const { dashboardStats, counters, maqueiros, calls, sectors, coordinatorSettings, registerAudit, onNavigate, openCallDetails, profile, loading, refreshData, selectedMaqueiroByCall, setSelectedMaqueiroByCall, reassignCall, onLogout, onCancelCall } = props
   const [operationMonth, setOperationMonth] = useState(getCurrentMonthValue())
   const operationMonthLabel = getMonthLabel(operationMonth)
 
@@ -1985,13 +2086,7 @@ function OverviewPage(props) {
         title="Painel do Coordenador"
         subtitle="Visão geral em tempo real das operações de transporte"
         profile={profile}
-        right={
-          <div className="live-update">
-            <span>Atualizado agora</span>
-            <b>A vivo</b>
-            <button onClick={refreshData} disabled={loading}>↻</button>
-          </div>
-        }
+        onLogout={onLogout}
       />
 
       <section className="metrics-row">
@@ -2050,19 +2145,21 @@ function OverviewPage(props) {
           </section>
 
           <div className="panel table-panel">
-            <div className="panel-title-row">
-              <div>
+            <div className="mc-calls-list-header">
+              <div className="mc-calls-list-header-left">
                 <h2>Chamados em tempo real</h2>
-                <span className="count-badge">{calls.length}</span>
+                <span className="mc-calls-count">{calls.length} ativo{calls.length === 1 ? '' : 's'}</span>
               </div>
-
-              <div className="filter-row">
-                <button className="filter-button" onClick={() => onNavigate('calls')}>Abrir filtros</button>
-              </div>
+              <button className="mc-calls-view-all" onClick={() => onNavigate('calls')}>
+                Ver todos
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
             </div>
 
             <CallRows
-              calls={visibleCalls}
+              calls={calls}
               maqueiros={maqueiros}
               selectedMaqueiroByCall={selectedMaqueiroByCall}
               setSelectedMaqueiroByCall={setSelectedMaqueiroByCall}
@@ -2070,12 +2167,8 @@ function OverviewPage(props) {
               loading={loading}
               compact
               onOpenDetails={openCallDetails}
+              onCancelCall={onCancelCall}
             />
-
-            <div className="table-footer">
-              <span>Mostrando 1 a {visibleCalls.length} de {calls.length} chamados</span>
-              <button onClick={() => onNavigate('calls')}>Ver todos os chamados</button>
-            </div>
           </div>
 
           <div className="quick-card-row">
@@ -2127,12 +2220,15 @@ function CallsPage({
   profile,
   refreshData,
   openCallDetails,
-  onCancelCall
+  onCancelCall,
+  onLogout
 }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [priorityFilter, setPriorityFilter] = useState('TODOS')
   const [riskFilter, setRiskFilter] = useState('TODOS')
   const [sectorFilter, setSectorFilter] = useState('TODOS')
+  const [currentPage, setCurrentPage] = useState(1)
+  const itemsPerPage = 5
 
   const filteredCalls = useMemo(() => {
     const cleanSearch = normalizeText(searchTerm)
@@ -2179,12 +2275,19 @@ function CallsPage({
     })
   }, [calls, searchTerm, priorityFilter, riskFilter, sectorFilter])
 
+  const totalPages = Math.ceil(filteredCalls.length / itemsPerPage)
+  const paginatedCalls = filteredCalls.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  )
+
   function clearFilters() {
     setSearchTerm('')
     setStatusFilter('TODOS')
     setPriorityFilter('TODOS')
     setRiskFilter('TODOS')
     setSectorFilter('TODOS')
+    setCurrentPage(1)
   }
 
   const hasFilters =
@@ -2200,72 +2303,98 @@ function CallsPage({
     <>
       <PageHeader
         title="Chamados"
-        subtitle="Gerencie a fila operacional, aceite, timeout e reatribuição"
+        subtitle="Gerencie a fila operacional em tempo real"
         profile={profile}
+        onLogout={onLogout}
         right={
-          <>
-            <button onClick={refreshData} disabled={loading}>Atualizar</button>
-          </>
+          <button onClick={refreshData} disabled={loading}>Atualizar</button>
         }
       />
 
-      <section className="panel table-panel">
-        <div className="panel-title-row">
-          <div>
-            <h2>Filtros de chamados</h2>
-            <span className="count-badge">{filteredCalls.length} resultado{filteredCalls.length === 1 ? '' : 's'}</span>
+      <section className="mc-calls-section">
+        <div className="mc-calls-filters-panel">
+          <div className="mc-calls-filters-header">
+            <h2>Filtros</h2>
+            {hasFilters && (
+              <button className="mc-calls-clear-btn" onClick={clearFilters}>
+                Limpar
+              </button>
+            )}
+          </div>
+
+          <div className="mc-calls-filters-grid">
+            <div className="mc-calls-search-wrapper">
+              <svg className="mc-calls-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                className="mc-calls-search"
+                value={searchTerm}
+                onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1) }}
+                placeholder="Buscar chamado, paciente, setor..."
+              />
+            </div>
+
+            <select className="mc-calls-select" value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setCurrentPage(1) }}>
+              {ALL_CALL_STATUSES.map(status => (
+                <option key={status} value={status}>{formatValue(status)}</option>
+              ))}
+            </select>
+
+            <select className="mc-calls-select" value={sectorFilter} onChange={(e) => { setSectorFilter(e.target.value); setCurrentPage(1) }}>
+              <option value="TODOS">Todos os setores</option>
+              {sectors.map(sector => (
+                <option key={sector.id} value={sector.id}>{sector.name}</option>
+              ))}
+            </select>
+
+            <select className="mc-calls-select" value={priorityFilter} onChange={(e) => { setPriorityFilter(e.target.value); setCurrentPage(1) }}>
+              <option value="TODOS">Prioridade</option>
+              <option value="NORMAL">Normal</option>
+              <option value="URGENTE">Urgente</option>
+              <option value="CRITICO">Critico</option>
+            </select>
+
+            <select className="mc-calls-select" value={riskFilter} onChange={(e) => { setRiskFilter(e.target.value); setCurrentPage(1) }}>
+              <option value="TODOS">Risco</option>
+              <option value="BAIXO">Baixo</option>
+              <option value="MEDIO">Medio</option>
+              <option value="ALTO">Alto</option>
+            </select>
           </div>
         </div>
 
-        <div className="sla-summary-row">
-          <MetricCard label="Total filtrado" value={slaSummary.total} sub="chamados" tone="teal" />
-          <MetricCard label="SLA no prazo" value={`${slaSummary.onTimePercent}%`} sub={`${slaSummary.onTime} no prazo`} tone="teal" />
-          <MetricCard label="SLA estourado" value={slaSummary.delayed} sub="fora do prazo" tone="red" />
-          <MetricCard label="Média aceite" value={formatSeconds(slaSummary.avgAcceptSeconds)} sub="tempo médio" tone="blue" />
-          <MetricCard label="Média transporte" value={formatSeconds(slaSummary.avgTransportSeconds)} sub="origem → destino" tone="amber" />
+        <div className="mc-calls-stats-row">
+          <div className="mc-calls-stat">
+            <span className="mc-calls-stat-value">{slaSummary.total}</span>
+            <span className="mc-calls-stat-label">Total</span>
+          </div>
+          <div className="mc-calls-stat">
+            <span className="mc-calls-stat-value">{slaSummary.onTimePercent}%</span>
+            <span className="mc-calls-stat-label">SLA no prazo</span>
+          </div>
+          <div className="mc-calls-stat mc-calls-stat--danger">
+            <span className="mc-calls-stat-value">{slaSummary.delayed}</span>
+            <span className="mc-calls-stat-label">Atrasados</span>
+          </div>
+          <div className="mc-calls-stat">
+            <span className="mc-calls-stat-value">{formatSeconds(slaSummary.avgAcceptSeconds)}</span>
+            <span className="mc-calls-stat-label">Media aceite</span>
+          </div>
+          <div className="mc-calls-stat">
+            <span className="mc-calls-stat-value">{formatSeconds(slaSummary.avgTransportSeconds)}</span>
+            <span className="mc-calls-stat-label">Media transporte</span>
+          </div>
         </div>
 
-        <div className="filter-row filters-working-row">
-          <input
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar por protocolo, paciente, origem, destino ou maqueiro..."
-          />
-
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-            {ALL_CALL_STATUSES.map(status => (
-              <option key={status} value={status}>{formatValue(status)}</option>
-            ))}
-          </select>
-
-          <select value={sectorFilter} onChange={(e) => setSectorFilter(e.target.value)}>
-            <option value="TODOS">Todos os setores</option>
-            {sectors.map(sector => (
-              <option key={sector.id} value={sector.id}>{sector.name}</option>
-            ))}
-          </select>
-
-          <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
-            <option value="TODOS">Todas prioridades</option>
-            <option value="NORMAL">Normal</option>
-            <option value="URGENTE">Urgente</option>
-            <option value="CRITICO">Crítico</option>
-          </select>
-
-          <select value={riskFilter} onChange={(e) => setRiskFilter(e.target.value)}>
-            <option value="TODOS">Todos os riscos</option>
-            <option value="BAIXO">Baixo</option>
-            <option value="MEDIO">Médio</option>
-            <option value="ALTO">Alto</option>
-          </select>
-
-          <button className={hasFilters ? 'filter-button active' : 'filter-button'} onClick={clearFilters}>
-            Limpar filtros
-          </button>
+        <div className="mc-calls-list-header">
+          <h2>Chamados em tempo real</h2>
+          <span className="mc-calls-count">{filteredCalls.length} resultado{filteredCalls.length === 1 ? '' : 's'}</span>
         </div>
 
         <CallRows
-          calls={filteredCalls}
+          calls={paginatedCalls}
           maqueiros={maqueiros}
           selectedMaqueiroByCall={selectedMaqueiroByCall}
           setSelectedMaqueiroByCall={setSelectedMaqueiroByCall}
@@ -2274,6 +2403,57 @@ function CallsPage({
           onOpenDetails={openCallDetails}
           onCancelCall={onCancelCall}
         />
+
+        {totalPages > 1 && (
+          <div className="mc-calls-pagination">
+            <button
+              className="mc-calls-page-btn"
+              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+            >
+              Anterior
+            </button>
+
+            <div className="mc-calls-page-numbers">
+              {Array.from({ length: totalPages }, (_, i) => i + 1)
+                .filter(page => {
+                  if (totalPages <= 5) return true
+                  if (page === 1 || page === totalPages) return true
+                  if (Math.abs(page - currentPage) <= 1) return true
+                  return false
+                })
+                .reduce((acc, page, idx, arr) => {
+                  if (idx > 0 && page - arr[idx - 1] > 1) {
+                    acc.push('...')
+                  }
+                  acc.push(page)
+                  return acc
+                }, [])
+                .map((page, idx) => (
+                  page === '...' ? (
+                    <span key={`dots-${idx}`} className="mc-calls-page-dots">...</span>
+                  ) : (
+                    <button
+                      key={page}
+                      className={`mc-calls-page-num ${currentPage === page ? 'active' : ''}`}
+                      onClick={() => setCurrentPage(page)}
+                    >
+                      {page}
+                    </button>
+                  )
+                ))
+              }
+            </div>
+
+            <button
+              className="mc-calls-page-btn"
+              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+            >
+              Proximo
+            </button>
+          </div>
+        )}
       </section>
     </>
   )
@@ -3296,7 +3476,7 @@ function NewCallPage({ sectors, maqueiros, calls, profile, onCreated, onNavigate
     <>
       <PageHeader
         title="Novo Chamado"
-        subtitle="Criar uma nova solicitação de transporte pelo painel do coordenador"
+        subtitle="Criar uma nova solicitacao de transporte"
         profile={profile}
         right={
           <button onClick={() => onNavigate('calls')} type="button">
@@ -3305,228 +3485,204 @@ function NewCallPage({ sectors, maqueiros, calls, profile, onCreated, onNavigate
         }
       />
 
-      <section className="panel new-call-panel">
-        <div className="panel-title-row">
-          <div>
-            <h2>Dados do transporte</h2>
-            <span className="count-badge">Solicitação operacional</span>
+      <section className="mc-new-call-section">
+        <div className="mc-new-call-panel">
+          <div className="mc-new-call-header">
+            <div className="mc-new-call-header-left">
+              <h2>Dados do transporte</h2>
+              <span className="mc-new-call-header-badge">Solicitacao operacional</span>
+            </div>
           </div>
-        </div>
 
-        {localError && <div className="error no-print">{localError}</div>}
-        {localSuccess && <div className="success no-print">{localSuccess}</div>}
+          {localError && <div className="error no-print">{localError}</div>}
+          {localSuccess && <div className="success no-print">{localSuccess}</div>}
 
-        <form className="new-call-form" onSubmit={createCall}>
-          <label>
-            <span>Nome ou código do paciente</span>
-            <input
-              value={form.patientCode}
-              onChange={(event) => updateForm('patientCode', event.target.value)}
-              placeholder="Ex.: Maria Silva, PAC-1024 ou iniciais"
-              required
-            />
-          </label>
+          <form className="mc-new-call-form" onSubmit={createCall}>
+            <div className="mc-new-call-group">
+              <label>Paciente</label>
+              <small>Nome ou codigo</small>
+              <input
+                className="mc-new-call-input"
+                value={form.patientCode}
+                onChange={(event) => updateForm('patientCode', event.target.value)}
+                placeholder="Ex.: Maria Silva, PAC-1024"
+                required
+              />
+            </div>
 
-          <label>
-            <span>Número do leito</span>
-            <input
-              value={form.bedNumber}
-              onChange={(event) => updateForm('bedNumber', event.target.value)}
-              placeholder="Ex.: 204A, 12, UTI-03"
-              required
-            />
-          </label>
+            <div className="mc-new-call-group">
+              <label>Leito</label>
+              <small>Numero do leito</small>
+              <input
+                className="mc-new-call-input"
+                value={form.bedNumber}
+                onChange={(event) => updateForm('bedNumber', event.target.value)}
+                placeholder="Ex.: 204A, UTI-03"
+                required
+              />
+            </div>
 
-          <label>
-            <span>Origem</span>
-            <select
-              value={form.originSectorId}
-              onChange={(event) => updateForm('originSectorId', event.target.value)}
-              required
-            >
-              <option value="">Selecione a origem</option>
-              {sectors.map(sector => (
-                <option key={sector.id} value={sector.id}>{sector.name}</option>
-              ))}
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Tipo</label>
+              <small>Tipo de transporte</small>
+              <select
+                className="mc-new-call-select"
+                value={form.transportType}
+                onChange={(event) => updateForm('transportType', event.target.value)}
+                required
+              >
+                <option value="MACA">Maca</option>
+                <option value="CADEIRA_RODAS">Cadeira de rodas</option>
+                <option value="ACOMPANHAMENTO">Acompanhamento</option>
+                <option value="OUTRO">Outro</option>
+              </select>
+            </div>
 
-          <label>
-            <span>Destino</span>
-            <select
-              value={form.destinationSectorId}
-              onChange={(event) => updateForm('destinationSectorId', event.target.value)}
-              required
-            >
-              <option value="">Selecione o destino</option>
-              {sectors.map(sector => (
-                <option key={sector.id} value={sector.id}>{sector.name}</option>
-              ))}
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Origem</label>
+              <small>Setor de origem</small>
+              <select
+                className="mc-new-call-select"
+                value={form.originSectorId}
+                onChange={(event) => updateForm('originSectorId', event.target.value)}
+                required
+              >
+                <option value="">Selecione</option>
+                {sectors.map(sector => (
+                  <option key={sector.id} value={sector.id}>{sector.name}</option>
+                ))}
+              </select>
+            </div>
 
-          <label>
-            <span>Tipo de transporte</span>
-            <select
-              value={form.transportType}
-              onChange={(event) => updateForm('transportType', event.target.value)}
-              required
-            >
-              <option value="MACA">Maca</option>
-              <option value="CADEIRA_RODAS">Cadeira de rodas</option>
-              <option value="ACOMPANHAMENTO">Acompanhamento</option>
-              <option value="OUTRO">Outro</option>
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Destino</label>
+              <small>Setor de destino</small>
+              <select
+                className="mc-new-call-select"
+                value={form.destinationSectorId}
+                onChange={(event) => updateForm('destinationSectorId', event.target.value)}
+                required
+              >
+                <option value="">Selecione</option>
+                {sectors.map(sector => (
+                  <option key={sector.id} value={sector.id}>{sector.name}</option>
+                ))}
+              </select>
+            </div>
 
-          <label>
-            <span>Prioridade</span>
-            <select
-              value={form.priority}
-              onChange={(event) => updateForm('priority', event.target.value)}
-              required
-            >
-              <option value="NORMAL">Normal</option>
-              <option value="URGENTE">Urgente</option>
-              <option value="CRITICO">Crítico</option>
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Prioridade</label>
+              <small>Nivel de urgencia</small>
+              <select
+                className="mc-new-call-select"
+                value={form.priority}
+                onChange={(event) => updateForm('priority', event.target.value)}
+                required
+              >
+                <option value="NORMAL">Normal</option>
+                <option value="URGENTE">Urgente</option>
+                <option value="CRITICO">Critico</option>
+              </select>
+            </div>
 
-          <label>
-            <span>Risco</span>
-            <select
-              value={form.risk}
-              onChange={(event) => updateForm('risk', event.target.value)}
-              required
-            >
-              <option value="BAIXO">Baixo</option>
-              <option value="MEDIO">Médio</option>
-              <option value="ALTO">Alto</option>
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Risco</label>
+              <small>Nivel de risco</small>
+              <select
+                className="mc-new-call-select"
+                value={form.risk}
+                onChange={(event) => updateForm('risk', event.target.value)}
+                required
+              >
+                <option value="BAIXO">Baixo</option>
+                <option value="MEDIO">Medio</option>
+                <option value="ALTO">Alto</option>
+              </select>
+            </div>
 
-          <label>
-            <span>Precaução</span>
-            <select
-              value={form.infectionPrecaution}
-              onChange={(event) => updateForm('infectionPrecaution', event.target.value)}
-              required
-            >
-              <option value="PADRAO">Padrão</option>
-              <option value="CONTATO">Contato</option>
-              <option value="GOTICULAS">Gotículas</option>
-              <option value="AEROSSOIS">Aerossóis</option>
-              <option value="NAO_SE_APLICA">Não se aplica</option>
-            </select>
-          </label>
+            <div className="mc-new-call-group">
+              <label>Precaucao</label>
+              <small>Tipo de precaucao</small>
+              <select
+                className="mc-new-call-select"
+                value={form.infectionPrecaution}
+                onChange={(event) => updateForm('infectionPrecaution', event.target.value)}
+                required
+              >
+                <option value="PADRAO">Padrao</option>
+                <option value="CONTATO">Contato</option>
+                <option value="GOTICULAS">Goticulas</option>
+                <option value="AEROSSOIS">Aerossois</option>
+                <option value="NAO_SE_APLICA">Nao se aplica</option>
+              </select>
+            </div>
 
-          <div className="new-call-wide assignment-panel">
-            <div className="assignment-header">
-              <div>
-                <span>Maqueiro disponível</span>
-                <strong>Selecione quem vai receber a chamada</strong>
-              </div>
-              <button type="button" className="light-button small" onClick={onCreated}>
-                Atualizar lista
+            <div className="mc-new-call-group">
+              <label>Maqueiro</label>
+              <small>Quem vai realizar</small>
+              <select
+                className="mc-new-call-select"
+                value={form.selectedMaqueiroId}
+                onChange={(event) => updateForm('selectedMaqueiroId', event.target.value)}
+              >
+                <option value="">Sem atribuicao</option>
+                {availableMaqueiros.map(m => (
+                  <option key={m.id} value={m.id}>{m.full_name || m.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mc-new-call-checks">
+              <label className="mc-new-call-check">
+                <input
+                  type="checkbox"
+                  checked={form.destinationCommunicated}
+                  onChange={(event) => updateForm('destinationCommunicated', event.target.checked)}
+                />
+                <span>Destino comunicado</span>
+              </label>
+
+              <label className="mc-new-call-check">
+                <input
+                  type="checkbox"
+                  checked={form.teamConfirmed}
+                  onChange={(event) => updateForm('teamConfirmed', event.target.checked)}
+                />
+                <span>Equipe confirmada</span>
+              </label>
+
+              <label className="mc-new-call-check">
+                <input
+                  type="checkbox"
+                  checked={form.equipmentConfirmed}
+                  onChange={(event) => updateForm('equipmentConfirmed', event.target.checked)}
+                />
+                <span>Equipamento confirmado</span>
+              </label>
+            </div>
+
+            <div className="mc-new-call-group mc-new-call-wide">
+              <label>Observacao</label>
+              <small>Informacoes adicionais</small>
+              <textarea
+                className="mc-new-call-textarea"
+                value={form.observation}
+                onChange={(event) => updateForm('observation', event.target.value)}
+                placeholder="Ex.: paciente em jejum, cuidado especial, acompanhante..."
+                rows={3}
+              />
+            </div>
+
+            <div className="mc-new-call-actions">
+              <button type="button" className="mc-new-call-btn mc-new-call-btn-secondary" onClick={() => onNavigate('calls')}>
+                Cancelar
+              </button>
+              <button type="submit" className="mc-new-call-btn mc-new-call-btn-primary" disabled={savingCall || sectors.length < 2}>
+                {savingCall ? 'Criando...' : 'Criar chamado'}
               </button>
             </div>
-
-            {!form.originSectorId && (
-              <div className="assignment-empty">Selecione a origem para priorizar o maqueiro dedicado ao setor.</div>
-            )}
-
-            {form.originSectorId && availableMaqueiros.length === 0 && (
-              <div className="assignment-empty">Nenhum maqueiro disponível no momento. O chamado será criado sem atribuição.</div>
-            )}
-
-            <label className={`maqueiro-select-card ${form.selectedMaqueiroId === '' ? 'selected' : ''}`}>
-              <input
-                type="radio"
-                name="selectedMaqueiroId"
-                value=""
-                checked={form.selectedMaqueiroId === ''}
-                onChange={() => updateForm('selectedMaqueiroId', '')}
-              />
-              <div>
-                <strong>Criar sem atribuir</strong>
-                <small>O chamado ficará em AGUARDANDO_MAQUEIRO para atribuição posterior.</small>
-              </div>
-            </label>
-
-            <div className="maqueiro-select-grid">
-              {availableMaqueiros.map(maqueiro => (
-                <label className={`maqueiro-select-card ${form.selectedMaqueiroId === maqueiro.id ? 'selected' : ''}`} key={maqueiro.id}>
-                  <input
-                    type="radio"
-                    name="selectedMaqueiroId"
-                    value={maqueiro.id}
-                    checked={form.selectedMaqueiroId === maqueiro.id}
-                    onChange={() => updateForm('selectedMaqueiroId', maqueiro.id)}
-                  />
-                  <div>
-                    <strong>{maqueiro.full_name || maqueiro.name || maqueiro.email || 'Maqueiro'}</strong>
-                    <small>{maqueiro.current_sector_name || maqueiro.sector_name || 'Sem setor informado'}</small>
-                    <span className={`assignment-tag ${maqueiro.sameOrigin ? 'origin' : maqueiro.sameDestination ? 'destination' : ''}`}>
-                      {maqueiro.sameOrigin ? 'Disponível no setor de origem' : maqueiro.sameDestination ? 'Disponível no setor de destino' : 'Disponível em outro setor'}
-                    </span>
-                  </div>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="new-call-checks">
-            <label>
-              <input
-                type="checkbox"
-                checked={form.destinationCommunicated}
-                onChange={(event) => updateForm('destinationCommunicated', event.target.checked)}
-                required
-              />
-              Destino comunicado
-            </label>
-
-            <label>
-              <input
-                type="checkbox"
-                checked={form.teamConfirmed}
-                onChange={(event) => updateForm('teamConfirmed', event.target.checked)}
-                required
-              />
-              Equipe confirmada
-            </label>
-
-            <label>
-              <input
-                type="checkbox"
-                checked={form.equipmentConfirmed}
-                onChange={(event) => updateForm('equipmentConfirmed', event.target.checked)}
-                required
-              />
-              Equipamento confirmado
-            </label>
-          </div>
-
-          <label className="new-call-wide">
-            <span>Observação</span>
-            <textarea
-              value={form.observation}
-              onChange={(event) => updateForm('observation', event.target.value)}
-              placeholder="Ex.: paciente em jejum, cuidado especial, acompanhante, oxigênio..."
-              rows={4}
-            />
-          </label>
-
-          <div className="new-call-actions">
-            <button type="button" className="light-button" onClick={() => onNavigate('calls')}>
-              Cancelar
-            </button>
-
-            <button type="submit" disabled={savingCall || sectors.length < 2}>
-              {savingCall ? 'Criando chamado...' : 'Criar chamado'}
-            </button>
-          </div>
-        </form>
+          </form>
+        </div>
       </section>
     </>
   )
@@ -4146,19 +4302,106 @@ function SpinnerCustom() {
 
 function LoadingScreen() {
   return (
-    <div className="loading-screen">
-      <div className="loading-card spinner-loading-card">
-        <div className="loading-brand">
-          <BrandLogo />
-          <span>Carregando operação</span>
+    <div className="mc-loading">
+      <div className="mc-loading-card">
+        <div className="mc-loading-logo">
+          <img src={logoTopo} alt="MoverCare" />
         </div>
 
-        <div className="spinner-loading-area">
-          <SpinnerCustom />
+        <div className="mc-loading-spinner">
+          <svg className="mc-loading-spinner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+          </svg>
         </div>
 
-        <h1>Preparando o MoverCare</h1>
-        <p>Sincronizando chamados, maqueiros, setores e indicadores em tempo real.</p>
+        <h1 className="mc-loading-title">Preparando o painel</h1>
+        <p className="mc-loading-subtitle">Sincronizando dados em tempo real</p>
+
+        <div className="mc-loading-dots">
+          <span className="mc-loading-dot" />
+          <span className="mc-loading-dot" />
+          <span className="mc-loading-dot" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function SkeletonLoader() {
+  return (
+    <div className="mc-skeleton-container">
+      <div className="mc-skeleton-header">
+        <div className="mc-skeleton-header-left">
+          <div className="mc-skeleton mc-skeleton-title" />
+          <div className="mc-skeleton mc-skeleton-subtitle" />
+        </div>
+        <div className="mc-skeleton-header-right">
+          <div className="mc-skeleton mc-skeleton-avatar" />
+          <div className="mc-skeleton-user-info">
+            <div className="mc-skeleton mc-skeleton-user-name" />
+            <div className="mc-skeleton mc-skeleton-user-role" />
+          </div>
+        </div>
+      </div>
+
+      <div className="mc-skeleton-metrics">
+        {[1, 2, 3, 4, 5, 6].map(i => (
+          <div key={i} className="mc-skeleton-metric">
+            <div className="mc-skeleton mc-skeleton-metric-label" />
+            <div className="mc-skeleton mc-skeleton-metric-value" />
+            <div className="mc-skeleton mc-skeleton-metric-sub" />
+          </div>
+        ))}
+      </div>
+
+      <div className="mc-skeleton-content">
+        <div className="mc-skeleton-main">
+          <div className="mc-skeleton-panel">
+            <div className="mc-skeleton-panel-header">
+              <div className="mc-skeleton mc-skeleton-panel-title" />
+              <div className="mc-skeleton mc-skeleton-panel-badge" />
+            </div>
+            <div className="mc-skeleton-rows">
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} className="mc-skeleton-row">
+                  <div className="mc-skeleton mc-skeleton-row-avatar" />
+                  <div className="mc-skeleton-row-content">
+                    <div className="mc-skeleton mc-skeleton-row-title" />
+                    <div className="mc-skeleton mc-skeleton-row-subtitle" />
+                  </div>
+                  <div className="mc-skeleton mc-skeleton-row-status" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="mc-skeleton-sidebar">
+          <div className="mc-skeleton-sidebar-panel">
+            <div className="mc-skeleton mc-skeleton-sidebar-title" />
+            {[1, 2, 3].map(i => (
+              <div key={i} className="mc-skeleton-alert">
+                <div className="mc-skeleton mc-skeleton-alert-dot" />
+                <div className="mc-skeleton-alert-content">
+                  <div className="mc-skeleton mc-skeleton-alert-title" />
+                  <div className="mc-skeleton mc-skeleton-alert-subtitle" />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mc-skeleton-sidebar-panel">
+            <div className="mc-skeleton mc-skeleton-sidebar-title" />
+            {[1, 2].map(i => (
+              <div key={i} className="mc-skeleton-alert">
+                <div className="mc-skeleton mc-skeleton-alert-dot" />
+                <div className="mc-skeleton-alert-content">
+                  <div className="mc-skeleton mc-skeleton-alert-title" />
+                  <div className="mc-skeleton mc-skeleton-alert-subtitle" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -5832,6 +6075,8 @@ function App() {
 
   if (checking) return <LoadingScreen />
 
+  if (loading && calls.length === 0) return <SkeletonLoader />
+
   if (!session || !profile) {
     return (
       <>
@@ -5884,9 +6129,13 @@ function App() {
             {panelTheme === 'dark' ? 'Modo claro' : 'Modo escuro'}
           </button>
 
-          <button type="button" className="logout-button" onClick={logout}>
-            <span>↩</span>
-            Sair do painel
+          <button type="button" className="sidebar-logout-btn" onClick={logout}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Sair</span>
           </button>
 
           <div className="watermark-cross">+</div>
@@ -5905,7 +6154,6 @@ function App() {
               {panelTheme === 'dark' ? 'Claro' : 'Escuro'}
             </button>
             <button onClick={refreshData} disabled={loading}>Atualizar</button>
-            <button type="button" className="logout-button mobile-logout" onClick={logout}>Sair</button>
           </div>
         </div>
 
@@ -5942,6 +6190,8 @@ function App() {
               selectedMaqueiroByCall={selectedMaqueiroByCall}
               setSelectedMaqueiroByCall={setSelectedMaqueiroByCall}
               reassignCall={reassignCall}
+              onLogout={logout}
+              onCancelCall={cancelCall}
             />
           )}
 
@@ -5960,6 +6210,7 @@ function App() {
               refreshData={refreshData}
               openCallDetails={openCallDetails}
               onCancelCall={cancelCall}
+              onLogout={logout}
             />
           )}
 

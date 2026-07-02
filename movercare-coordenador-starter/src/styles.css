@@ -98,6 +98,20 @@ label {
   gap: 12px;
 }
 
+.brand-logo-text {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #0A2649;
+  white-space: nowrap;
+}
+
+.brand-logo-text em {
+  font-style: italic;
+  color: #01A8C6;
+}
+
 .brand-logo strong {
   font-size: 26px;
   color: #01A8C6;
@@ -413,7 +427,7 @@ label {
   top: 0;
   height: 100vh;
   background: #ffffff;
-  border-right: 1px solid #E2E8F0;
+  border-right: none;
   padding: 34px 22px;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -421,6 +435,11 @@ label {
 
 .sidebar .brand-logo {
   margin-bottom: 36px;
+}
+
+.sidebar .brand-logo-text {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.2rem;
 }
 
 .sidebar .brand-logo strong {
@@ -454,15 +473,22 @@ label {
   text-align: center;
 }
 
-.sidebar-nav button.active,
-.sidebar-nav button:hover {
-  background: #01A8C6;
-  color: white;
+.sidebar-nav button.active {
+  background: rgba(1, 168, 198, 0.1);
+  color: #01A8C6;
 }
 
-.sidebar-nav button.active span,
+.sidebar-nav button.active span {
+  color: #01A8C6;
+}
+
+.sidebar-nav button:hover {
+  background: rgba(1, 168, 198, 0.06);
+  color: #01A8C6;
+}
+
 .sidebar-nav button:hover span {
-  color: white;
+  color: #01A8C6;
 }
 
 .sidebar-bottom {
@@ -494,105 +520,15 @@ label {
   padding: 0;
 }
 
-.content-header {
-  min-height: 74px;
-  padding: 18px 28px 18px 32px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: white;
-  border-bottom: 1px solid #E2E8F0;
-}
-
-.content-header h1 {
-  margin: 0;
-  font-size: 24px;
-  letter-spacing: .01em;
-  color: #0A2649;
-}
-
-.content-header p {
-  margin: 6px 0 0;
-  color: #8FA8B8;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.user-chip {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.user-chip strong,
-.user-chip span {
-  display: block;
-}
-
-.user-chip span {
-  color: #8FA8B8;
-  font-size: 13px;
-  margin-top: 2px;
-}
-
+/* Legacy header - hidden, replaced by mc-header */
+.content-header,
+.header-right,
+.user-chip,
 .user-avatar,
 .mini-avatar,
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  background: #e9f6f6;
-  color: #01A8C6;
-  font-weight: 900;
-}
-
+.avatar,
 .bell-dot {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  border: 2px solid #64748b;
-  border-radius: 50%;
-}
-
-.bell-dot::after {
-  content: "";
-  position: absolute;
-  right: -2px;
-  top: -6px;
-  width: 9px;
-  height: 9px;
-  background: #f4b400;
-  border-radius: 50%;
-}
-
-.live-update {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #8FA8B8;
-  font-size: 13px;
-}
-
-.live-update b {
-  color: #047857;
-  background: #e9f9ef;
-  padding: 6px 10px;
-  border-radius: 999px;
-}
-
-.live-update button {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  background: white;
-  border: 1px solid #E2E8F0;
-  color: #334155;
+  display: none !important;
 }
 
 .page {
@@ -1484,6 +1420,11 @@ span {
 
 .sidebar .brand-logo {
   margin-bottom: 26px !important;
+}
+
+.sidebar .brand-logo-text {
+  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-size: 1.15rem !important;
 }
 
 .sidebar .brand-logo strong {
@@ -2594,6 +2535,11 @@ button {
   margin-bottom: 30px;
 }
 
+.sidebar .brand-logo-text {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 1.1rem;
+}
+
 .sidebar .brand-logo-img {
   width: 172px;
 }
@@ -3553,7 +3499,7 @@ button {
   height: 100vh !important;
   padding: 22px 16px !important;
   background: var(--coord-sidebar) !important;
-  border-right: 1px solid var(--coord-border) !important;
+  border-right: none !important;
   display: flex !important;
   flex-direction: column !important;
   gap: 18px !important;
@@ -3665,12 +3611,16 @@ button {
   color: inherit !important;
 }
 
-.coord-shell .sidebar-nav button.active,
+.coord-shell .sidebar-nav button.active {
+  background: rgba(1, 168, 198, 0.1) !important;
+  color: #01A8C6 !important;
+  box-shadow: none !important;
+}
+
 .coord-shell .sidebar-nav button:hover {
-  background:
-    linear-gradient(135deg, rgba(0, 119, 217, .12), rgba(20, 201, 204, .14)) !important;
-  color: var(--coord-title) !important;
-  box-shadow: inset 0 0 0 1px rgba(20, 201, 204, .12) !important;
+  background: rgba(1, 168, 198, 0.06) !important;
+  color: #01A8C6 !important;
+  box-shadow: none !important;
 }
 
 .coord-shell--collapsed .sidebar-nav button {
@@ -3732,42 +3682,7 @@ button {
   color: var(--coord-text) !important;
 }
 
-.coord-shell .content-header {
-  min-height: 86px !important;
-  padding: 20px 28px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 18px !important;
-  background: rgba(255, 255, 255, .78) !important;
-  border-bottom: 1px solid var(--coord-border) !important;
-  backdrop-filter: blur(14px) !important;
-}
-
-.coord-shell--dark .content-header {
-  background: rgba(13, 25, 40, .82) !important;
-}
-
-.coord-shell .content-header h1 {
-  margin: 0 !important;
-  color: var(--coord-title) !important;
-  font-size: clamp(24px, 2.1vw, 34px) !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.045em !important;
-}
-
-.coord-shell .content-header p {
-  color: var(--coord-muted) !important;
-  margin: 6px 0 0 !important;
-  font-size: 14px !important;
-}
-
-.coord-shell .header-right {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-wrap: wrap !important;
-}
+/* Legacy header styles hidden - using mc-header */
 
 .coord-shell .page {
   padding: 26px 28px 34px !important;
@@ -4123,18 +4038,7 @@ button {
   border-color: rgba(20, 201, 204, .18) !important;
 }
 
-.coord-shell .user-chip,
-.coord-shell .live-update,
-.coord-shell .bell-dot {
-  color: var(--coord-muted) !important;
-}
-
-.coord-shell .user-avatar,
-.coord-shell .mini-avatar,
-.coord-shell .avatar {
-  background: rgba(20, 201, 204, .14) !important;
-  color: var(--coord-title) !important;
-}
+/* Legacy header styles hidden - using mc-header */
 
 .coord-shell .status-pill,
 .coord-shell .soft-pill {
@@ -4189,10 +4093,7 @@ button {
     display: flex !important;
   }
 
-  .coord-shell .content-header {
-    align-items: flex-start !important;
-    flex-direction: column !important;
-  }
+  /* Legacy header responsive - hidden */
 
   .coord-shell .page {
     padding: 22px 18px 34px !important;

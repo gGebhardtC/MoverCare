@@ -87,7 +87,7 @@ body {
   gap: var(--mc-gap-xs) !important;
 }
 
-/* Nav button - não usa pill, usa md radius para UI de app */
+/* Nav button - clean, no left border accent */
 .sidebar-nav button {
   border-radius: var(--mc-r-md) !important;
   height: 44px !important;
@@ -97,21 +97,18 @@ body {
   font-weight: 500 !important;
   color: var(--mc-soft) !important;
   background: transparent !important;
-  border-left: 3px solid transparent !important;
-  padding-left: 11px !important;
+  border: none !important;
   transition: background var(--mc-dur) var(--mc-ease),
               color var(--mc-dur) var(--mc-ease) !important;
 }
 .sidebar-nav button:hover {
-  background: var(--mc-glow) !important;
+  background: rgba(1,168,198,0.06) !important;
   color: var(--mc-navy) !important;
-  border-left-color: rgba(1,168,198,0.35) !important;
 }
 .sidebar-nav button.active {
   background: rgba(1,168,198,0.1) !important;
   color: var(--mc-navy) !important;
   font-weight: 700 !important;
-  border-left-color: var(--mc-cyan) !important;
 }
 
 .sidebar-bottom {
@@ -122,28 +119,139 @@ body {
   padding: var(--mc-gap-md) !important;
 }
 
-/* ─── CONTENT HEADER ────────────────────────────────────────────────── */
-.content-header {
-  background: var(--mc-surface) !important;
-  border-bottom: 1px solid var(--mc-border) !important;
-  padding: 16px var(--mc-page-x) !important;
-  min-height: 68px !important;
-  box-shadow: 0 1px 0 var(--mc-border) !important;
+/* ─── PREMIUM HEADER ────────────────────────────────────────────────── */
+.mc-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 24px var(--mc-page-x) 20px !important;
+  min-height: 72px !important;
+  background: transparent !important;
+  position: relative !important;
 }
 
-.content-header h1 {
-  font-family: 'DM Serif Display', Georgia, serif !important;
-  font-size: 22px !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.015em !important;
+.mc-header::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: var(--mc-page-x) !important;
+  right: var(--mc-page-x) !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, var(--mc-border), transparent) !important;
+  opacity: 0.6 !important;
+}
+
+.mc-header-left {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.mc-header-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(22px, 2.5vw, 28px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
   color: var(--mc-navy) !important;
   margin: 0 !important;
+  line-height: 1.1 !important;
 }
 
-.content-header p {
+.mc-header-subtitle {
+  font-size: 14px !important;
+  color: var(--mc-muted) !important;
+  margin: 0 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.mc-header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+}
+
+.mc-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.mc-header-actions button {
+  height: 38px !important;
+  padding: 0 16px !important;
   font-size: 13px !important;
-  color: var(--mc-soft) !important;
-  margin: 3px 0 0 !important;
+  font-weight: 600 !important;
+  border-radius: var(--mc-r-pill) !important;
+  background: var(--mc-surface) !important;
+  color: var(--mc-navy) !important;
+  border: 1.5px solid var(--mc-border) !important;
+  transition: all var(--mc-dur) var(--mc-ease) !important;
+}
+
+.mc-header-actions button:hover {
+  border-color: var(--mc-cyan) !important;
+  color: var(--mc-cyan) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* User Chip */
+.mc-header-user {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 6px 16px 6px 6px !important;
+  background: var(--mc-surface) !important;
+  border: 1.5px solid var(--mc-border) !important;
+  border-radius: var(--mc-r-pill) !important;
+  cursor: pointer !important;
+  transition: all var(--mc-dur) var(--mc-ease) !important;
+}
+
+.mc-header-user:hover {
+  border-color: rgba(1,168,198,0.3) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+  transform: translateY(-1px) !important;
+}
+
+.mc-header-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: var(--mc-r-pill) !important;
+  display: grid !important;
+  place-items: center !important;
+  background: linear-gradient(135deg, rgba(1,168,198,0.12), rgba(20,201,204,0.18)) !important;
+  color: var(--mc-cyan) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: -0.02em !important;
+}
+
+.mc-header-user-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+}
+
+.mc-header-user-info strong {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--mc-navy) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.mc-header-user-info span {
+  font-size: 11px !important;
+  color: var(--mc-muted) !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Legacy compatibility */
+.content-header {
+  display: none !important;
 }
 
 /* ─── PÁGINA — padding harmônico da landing ─────────────────────────── */
@@ -516,5 +624,57 @@ textarea:focus {
   .light-button,
   .filter-button,
   .btn-primary,
-  .quick-card-row button { transition: none !important; transform: none !important; }
+  .quick-card-row button,
+  .mc-header-user,
+  .mc-header-actions button { transition: none !important; transform: none !important; }
+}
+
+/* ─── HEADER RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 1050px) {
+  .mc-header {
+    padding: 18px var(--mc-page-x) 16px !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .mc-header-left {
+    width: 100% !important;
+  }
+
+  .mc-header-right {
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+
+  .mc-header-user-info {
+    display: none !important;
+  }
+
+  .mc-header-user {
+    padding: 6px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .mc-header {
+    padding: 14px var(--mc-page-x) 12px !important;
+  }
+
+  .mc-header-title {
+    font-size: 20px !important;
+  }
+
+  .mc-header-subtitle {
+    font-size: 12px !important;
+  }
+
+  .mc-header-actions {
+    display: none !important;
+  }
+
+  .mc-header-avatar {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 12px !important;
+  }
 }

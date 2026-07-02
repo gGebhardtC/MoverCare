@@ -1,0 +1,129 @@
+/* ─── SIDEBAR LOGOUT BUTTON ─────────────────────────────────────────── */
+.sidebar-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid rgba(220, 38, 38, 0.15);
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.04);
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-top: 8px;
+}
+
+.sidebar-logout-btn:hover {
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.25);
+  transform: translateY(-1px);
+}
+
+.sidebar-logout-btn svg {
+  flex-shrink: 0;
+}
+
+/* ─── SECTOR MAP CARDS - PREMIUM FILL ───────────────────────────────── */
+.sector-map-node {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%) !important;
+  border: 1.5px solid #d1e8e4 !important;
+  border-left: 6px solid #16a34a !important;
+  padding: 20px !important;
+  box-shadow:
+    0 2px 8px rgba(12, 73, 84, 0.04),
+    0 8px 24px rgba(12, 73, 84, 0.06) !important;
+}
+
+.sector-map-node.warning {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+  border-color: #fde68a !important;
+  border-left-color: #f59e0b !important;
+}
+
+.sector-map-node.danger {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+  border-color: #fecdd3 !important;
+  border-left-color: #dc2626 !important;
+}
+
+.sector-map-node.ok {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+  border-color: #bbf7d0 !important;
+  border-left-color: #16a34a !important;
+}
+
+.sector-node-index {
+  background: rgba(1, 168, 198, 0.1) !important;
+  color: #0891b2 !important;
+  border: 1px solid rgba(1, 168, 198, 0.2) !important;
+  font-weight: 700 !important;
+}
+
+.sector-map-node.warning .sector-node-index {
+  background: rgba(245, 158, 11, 0.1) !important;
+  color: #d97706 !important;
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+.sector-map-node.danger .sector-node-index {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.2) !important;
+}
+
+.sector-node-metrics {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sector-node-metrics span {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(1, 168, 198, 0.08);
+  color: #0891b2;
+  font-weight: 500;
+}
+
+.sector-map-node.warning .sector-node-metrics span {
+  background: rgba(245, 158, 11, 0.08);
+  color: #d97706;
+}
+
+.sector-map-node.danger .sector-node-metrics span {
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+}
+
+.sector-map-node:hover {
+  transform: translateY(-3px) !important;
+  box-shadow:
+    0 4px 12px rgba(12, 73, 84, 0.08),
+    0 16px 40px rgba(12, 73, 84, 0.12) !important;
+}
+
+/* Compact variant */
+.dynamic-sector-map.compact .sector-map-node {
+  min-height: 120px !important;
+  padding: 16px !important;
+}
+
+.dynamic-sector-map.compact .sector-map-node strong {
+  font-size: 16px !important;
+}
+
+.dynamic-sector-map.compact .sector-map-node small {
+  font-size: 11px !important;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar-logout-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,423 @@
+/* ─── SECTOR MAP PREMIUM - MINIMALIST UI ────────────────────────────── */
+/* Estilo editorial limpo com tipografia forte e espacamento generoso */
+
+/* ─── MAP SUMMARY ROW ───────────────────────────────────────────────── */
+.mc-map-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.mc-map-stat {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mc-map-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mc-map-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mc-navy);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.mc-map-stat-sub {
+  font-size: 12px;
+  color: var(--mc-muted);
+}
+
+/* ─── MAP LAYOUT ────────────────────────────────────────────────────── */
+.mc-map-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ─── MAIN PANEL ────────────────────────────────────────────────────── */
+.mc-map-main-panel {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.mc-map-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mc-map-panel-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  letter-spacing: -0.02em;
+}
+
+/* ─── SECTOR GRID ───────────────────────────────────────────────────── */
+.mc-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+/* ─── SECTOR CARD - MINIMALIST ──────────────────────────────────────── */
+.mc-sector-card {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-sector-card:hover {
+  border-color: rgba(1,168,198,0.4);
+  box-shadow: 0 2px 8px rgba(10,38,73,0.04);
+  transform: translateY(-1px);
+}
+
+.mc-sector-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mc-sector-card-index {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mc-cyan);
+  background: rgba(1,168,198,0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-sector-card-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.mc-sector-card-status.ok {
+  background: #10b981;
+}
+
+.mc-sector-card-status.warning {
+  background: #f59e0b;
+}
+
+.mc-sector-card-status.danger {
+  background: #ef4444;
+}
+
+.mc-sector-card-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  letter-spacing: -0.01em;
+}
+
+.mc-sector-card-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--mc-muted);
+}
+
+.mc-sector-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mc-sector-card-metrics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mc-sector-card-metric {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(1,168,198,0.06);
+  color: var(--mc-cyan);
+  font-weight: 500;
+}
+
+/* ─── DETAIL PANEL ──────────────────────────────────────────────────── */
+.mc-map-detail-panel {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 16px;
+  padding: 24px;
+  position: sticky;
+  top: 20px;
+}
+
+.mc-map-detail-panel h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.mc-detail-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(1,168,198,0.04);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.mc-detail-status-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.mc-detail-status-label {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.mc-detail-status-label.ok {
+  background: rgba(16,185,129,0.1);
+  color: #059669;
+}
+
+.mc-detail-status-label.warning {
+  background: rgba(245,158,11,0.1);
+  color: #d97706;
+}
+
+.mc-detail-status-label.danger {
+  background: rgba(239,68,68,0.1);
+  color: #dc2626;
+}
+
+/* ─── DETAIL GRID ───────────────────────────────────────────────────── */
+.mc-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mc-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-detail-item-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mc-detail-item-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mc-navy);
+  letter-spacing: -0.02em;
+}
+
+/* ─── DETAIL SECTIONS ───────────────────────────────────────────────── */
+.mc-detail-section {
+  margin-bottom: 20px;
+}
+
+.mc-detail-section h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.mc-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mc-detail-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(241,249,251,0.5);
+  border-radius: 8px;
+}
+
+.mc-detail-list-item-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(1,168,198,0.1);
+  color: var(--mc-cyan);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.mc-detail-list-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-detail-list-item-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-detail-list-item-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--mc-muted);
+}
+
+/* ─── EMPTY STATE ───────────────────────────────────────────────────── */
+.mc-detail-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--mc-muted);
+  font-size: 13px;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .mc-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-map-detail-panel {
+    position: static;
+  }
+
+  .mc-map-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .mc-map-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-sector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── MAP PAGINATION ────────────────────────────────────────────────── */
+.mc-map-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mc-border);
+}
+
+.mc-map-page-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-surface);
+  color: var(--mc-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.mc-map-page-btn:hover:not(:disabled) {
+  border-color: var(--mc-cyan);
+  color: var(--mc-cyan);
+}
+
+.mc-map-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mc-map-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mc-map-page-num {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mc-soft);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mc-map-page-num:hover {
+  background: rgba(1,168,198,0.08);
+  color: var(--mc-navy);
+}
+
+.mc-map-page-num.active {
+  background: var(--mc-cyan);
+  color: white;
+  font-weight: 600;
+}

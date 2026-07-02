@@ -1,0 +1,279 @@
+/* ─── CALL CARD PREMIUM ─────────────────────────────────────────────── */
+.mc-call-card {
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.mc-call-card:hover {
+  border-color: rgba(1,168,198,0.3);
+  box-shadow: 0 4px 12px rgba(10,38,73,0.06);
+}
+
+.mc-call-card.expanded {
+  border-color: rgba(1,168,198,0.4);
+  box-shadow: 0 8px 24px rgba(10,38,73,0.08);
+}
+
+.mc-call-card-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px;
+  cursor: pointer;
+  gap: 16px;
+}
+
+.mc-call-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mc-call-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 32px;
+  padding: 0 10px;
+  background: rgba(1,168,198,0.08);
+  color: #0891b2;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mc-call-card-info {
+  min-width: 0;
+}
+
+.mc-call-card-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mc-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-call-card-info small {
+  display: block;
+  font-size: 12px;
+  color: var(--mc-muted);
+  margin-top: 2px;
+}
+
+.mc-call-card-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.mc-call-time {
+  font-size: 12px;
+  color: var(--mc-muted);
+  white-space: nowrap;
+}
+
+.mc-call-chevron {
+  color: var(--mc-muted);
+  transition: transform 0.2s ease;
+}
+
+.mc-call-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Details Panel */
+.mc-call-card-details {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--mc-border);
+  animation: mc-expand 0.2s ease;
+}
+
+@keyframes mc-expand {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mc-call-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.mc-call-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-call-detail-item span {
+  font-size: 11px;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.mc-call-detail-item strong {
+  font-size: 13px;
+  color: var(--mc-navy);
+}
+
+.mc-call-observation {
+  margin-top: 14px;
+  padding: 12px;
+  background: rgba(241,249,251,0.5);
+  border-radius: 10px;
+}
+
+.mc-call-observation span {
+  display: block;
+  font-size: 11px;
+  color: var(--mc-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.mc-call-observation p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mc-soft);
+  line-height: 1.5;
+}
+
+.mc-call-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mc-call-action-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1.5px solid var(--mc-border);
+  border-radius: 10px;
+  background: var(--mc-surface);
+  color: var(--mc-navy);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mc-call-action-btn:hover {
+  border-color: var(--mc-cyan);
+  color: var(--mc-cyan);
+}
+
+.mc-call-action-btn.danger {
+  border-color: rgba(220,38,38,0.2);
+  color: #dc2626;
+}
+
+.mc-call-action-btn.danger:hover {
+  background: rgba(220,38,38,0.05);
+  border-color: rgba(220,38,38,0.3);
+}
+
+/* ─── CALLS LIST HEADER ─────────────────────────────────────────────── */
+.panel .mc-calls-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.panel .mc-calls-list-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel .mc-calls-list-header h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mc-navy);
+}
+
+.panel .mc-calls-count {
+  font-size: 12px;
+  color: var(--mc-cyan);
+  background: rgba(1,168,198,0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.panel .mc-calls-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--mc-border);
+  border-radius: 8px;
+  background: var(--mc-surface);
+  color: var(--mc-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.panel .mc-calls-view-all:hover {
+  border-color: var(--mc-cyan);
+  color: var(--mc-cyan);
+}
+
+/* ─── PADDING SPACING ───────────────────────────────────────────────── */
+.page {
+  padding-top: 8px !important;
+}
+
+.mc-header + .page,
+.mc-header + section,
+.mc-header + .mc-calls-section {
+  padding-top: 12px !important;
+}
+
+.metrics-row {
+  margin-top: 8px;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mc-call-card-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mc-call-card-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mc-call-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mc-call-actions {
+    flex-direction: column;
+  }
+}

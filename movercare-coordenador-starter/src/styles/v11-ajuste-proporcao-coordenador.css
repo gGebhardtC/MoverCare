@@ -85,46 +85,7 @@
   bottom: -22px !important;
 }
 
-/* Header */
-.content-header {
-  min-height: 62px !important;
-  padding: 14px 24px !important;
-}
-
-.content-header h1 {
-  font-size: 19px !important;
-  letter-spacing: -0.02em !important;
-}
-
-.content-header p {
-  font-size: 13px !important;
-  margin-top: 4px !important;
-}
-
-.header-right {
-  gap: 12px !important;
-  flex-wrap: wrap !important;
-}
-
-.user-avatar,
-.mini-avatar,
-.avatar {
-  width: 34px !important;
-  height: 34px !important;
-  font-size: 13px !important;
-}
-
-.user-chip {
-  gap: 10px !important;
-}
-
-.user-chip strong {
-  font-size: 13px !important;
-}
-
-.user-chip span {
-  font-size: 12px !important;
-}
+/* Header - legacy styles hidden, using mc-header */
 
 .live-update {
   gap: 8px !important;

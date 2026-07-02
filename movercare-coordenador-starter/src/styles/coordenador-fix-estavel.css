@@ -116,30 +116,7 @@ body {
   width: 100% !important;
 }
 
-.content-header {
-  min-height: 78px !important;
-  padding: 18px var(--coord-page-x) !important;
-  background: #ffffff !important;
-  border-bottom: 1px solid var(--coord-border) !important;
-}
-
-.content-header h1 {
-  color: var(--coord-title) !important;
-  font-size: clamp(22px, 2.1vw, 30px) !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.03em !important;
-}
-
-.content-header p {
-  color: var(--coord-muted) !important;
-  font-size: 14px !important;
-  margin-top: 5px !important;
-}
-
-.header-right {
-  gap: 12px !important;
-  flex-wrap: wrap !important;
-}
+/* Header - legacy styles hidden, using mc-header */
 
 .page {
   padding: var(--coord-page-y) var(--coord-page-x) 32px !important;
