@@ -113,10 +113,10 @@
 }
 
 .timeline-event.done .timeline-dot {
-  background: linear-gradient(135deg, #00898b, #20c7c9);
+  background: linear-gradient(135deg, #01A8C6, #20c7c9);
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(0, 137, 139, .18);
+  box-shadow: 0 10px 24px rgba(1, 168, 198, .18);
 }
 
 .timeline-event.current .timeline-dot {

@@ -1151,11 +1151,11 @@ export function NursingDashboard({ profile, onLogout }: NursingDashboardProps) {
             --nd-surface-soft: #f8fbff;
             --nd-sidebar: #ffffff;
             --nd-text: #102033;
-            --nd-title: #062b58;
+            --nd-title: #0A2649;
             --nd-muted: #64748b;
             --nd-border: #dce8ef;
             --nd-border-soft: #e8f1f6;
-            --nd-accent: #14c9cc;
+            --nd-accent: #01A8C6;
             --nd-blue: #0077d9;
             --nd-shadow: 0 18px 48px rgba(6, 43, 88, 0.1);
             --nd-soft-shadow: 0 10px 24px rgba(6, 43, 88, 0.07);
@@ -1188,7 +1188,7 @@ export function NursingDashboard({ profile, onLogout }: NursingDashboardProps) {
             --nd-muted: #a8bdd4;
             --nd-border: #22364d;
             --nd-border-soft: #1c3047;
-            --nd-accent: #22d3ee;
+            --nd-accent: #01A8C6;
             --nd-blue: #38bdf8;
             --nd-shadow: 0 18px 52px rgba(0, 0, 0, 0.28);
             --nd-soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
@@ -1704,7 +1704,7 @@ export function NursingDashboard({ profile, onLogout }: NursingDashboardProps) {
 
           .nd-primary-button {
             border: 0;
-            background: linear-gradient(135deg, #062b58, #0077d9, #14c9cc);
+            background: linear-gradient(135deg, #0A2649, #0077d9, #01A8C6);
             color: #ffffff;
             box-shadow: 0 16px 28px rgba(0, 119, 217, 0.18);
           }

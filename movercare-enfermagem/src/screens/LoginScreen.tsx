@@ -102,26 +102,26 @@ export function LoginScreen({ initialError: _initialError, onLoggedIn }: LoginSc
           }
 
           body {
-            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
           }
 
           .mover-login-page {
             --page-bg:
-              radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(20, 201, 204, 0.24), transparent 24%),
-              radial-gradient(circle at 10% 10%, rgba(20, 201, 204, 0.16), transparent 28%),
+              radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(1, 168, 198, 0.24), transparent 24%),
+              radial-gradient(circle at 10% 10%, rgba(1, 168, 198, 0.16), transparent 28%),
               radial-gradient(circle at 90% 90%, rgba(0, 119, 217, 0.18), transparent 32%),
               linear-gradient(135deg, #f7fbff 0%, #eef8ff 48%, #f5fffd 100%);
             --grid-line: rgba(6, 43, 88, 0.05);
-            --glow-bg: rgba(20, 201, 204, 0.24);
-            --orb-one: rgba(20, 201, 204, 0.22);
+            --glow-bg: rgba(1, 168, 198, 0.24);
+            --orb-one: rgba(1, 168, 198, 0.22);
             --orb-two: rgba(0, 119, 217, 0.17);
-            --orb-three: rgba(20, 201, 204, 0.18);
+            --orb-three: rgba(1, 168, 198, 0.18);
 
-            --text: #0f172a;
-            --title: #062b58;
+            --text: #0A2649;
+            --title: #0A2649;
             --muted: #64748b;
             --placeholder: #94a3b8;
-            --accent: #14c9cc;
+            --accent: #01A8C6;
             --accent-blue: #0077d9;
             --card-bg: rgba(255, 255, 255, 0.96);
             --soft-card-bg: rgba(255, 255, 255, 0.82);
@@ -129,11 +129,11 @@ export function LoginScreen({ initialError: _initialError, onLoggedIn }: LoginSc
             --input-bg: #ffffff;
             --quick-bg: #f8fbff;
             --border: rgba(148, 163, 184, 0.28);
-            --accent-border: rgba(20, 201, 204, 0.28);
+            --accent-border: rgba(1, 168, 198, 0.28);
             --card-shadow: 0 30px 72px rgba(6, 43, 88, 0.16);
             --soft-shadow: 0 16px 34px rgba(6, 43, 88, 0.06);
-            --button-gradient: linear-gradient(135deg, #062b58, #0077d9, #14c9cc);
-            --button-shadow: 0 18px 36px rgba(0, 119, 217, 0.25);
+            --button-gradient: linear-gradient(135deg, #0A2649, #0077d9, #01A8C6);
+            --button-shadow: 0 18px 36px rgba(1, 168, 198, 0.25);
             --error-bg: #fef2f2;
             --error-text: #b91c1c;
             --error-border: rgba(220, 38, 38, 0.18);
@@ -154,13 +154,13 @@ export function LoginScreen({ initialError: _initialError, onLoggedIn }: LoginSc
 
           .mover-login-page--dark {
             --page-bg:
-              radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(20, 201, 204, 0.18), transparent 24%),
-              radial-gradient(circle at 12% 12%, rgba(20, 201, 204, 0.12), transparent 30%),
+              radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(1, 168, 198, 0.18), transparent 24%),
+              radial-gradient(circle at 12% 12%, rgba(1, 168, 198, 0.12), transparent 30%),
               radial-gradient(circle at 88% 86%, rgba(0, 119, 217, 0.18), transparent 34%),
-              linear-gradient(135deg, #020617 0%, #06162b 45%, #062b58 100%);
+              linear-gradient(135deg, #020617 0%, #06162b 45%, #0A2649 100%);
             --grid-line: rgba(148, 163, 184, 0.07);
-            --glow-bg: rgba(20, 201, 204, 0.18);
-            --orb-one: rgba(20, 201, 204, 0.16);
+            --glow-bg: rgba(1, 168, 198, 0.18);
+            --orb-one: rgba(1, 168, 198, 0.16);
             --orb-two: rgba(0, 119, 217, 0.22);
             --orb-three: rgba(34, 211, 238, 0.14);
 
@@ -168,7 +168,7 @@ export function LoginScreen({ initialError: _initialError, onLoggedIn }: LoginSc
             --title: #f8fbff;
             --muted: #a8bdd4;
             --placeholder: #7891aa;
-            --accent: #22d3ee;
+            --accent: #01A8C6;
             --accent-blue: #38bdf8;
             --card-bg: rgba(6, 22, 43, 0.88);
             --soft-card-bg: rgba(15, 35, 61, 0.72);
@@ -176,11 +176,11 @@ export function LoginScreen({ initialError: _initialError, onLoggedIn }: LoginSc
             --input-bg: rgba(4, 16, 32, 0.88);
             --quick-bg: rgba(10, 28, 52, 0.72);
             --border: rgba(148, 163, 184, 0.2);
-            --accent-border: rgba(34, 211, 238, 0.22);
+            --accent-border: rgba(1, 168, 198, 0.22);
             --card-shadow: 0 30px 82px rgba(0, 0, 0, 0.34);
             --soft-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
-            --button-gradient: linear-gradient(135deg, #0f766e, #0284c7, #22d3ee);
-            --button-shadow: 0 18px 36px rgba(34, 211, 238, 0.14);
+            --button-gradient: linear-gradient(135deg, #0f766e, #0284c7, #01A8C6);
+            --button-shadow: 0 18px 36px rgba(1, 168, 198, 0.14);
             --error-bg: rgba(127, 29, 29, 0.22);
             --error-text: #fecaca;
             --error-border: rgba(248, 113, 113, 0.25);

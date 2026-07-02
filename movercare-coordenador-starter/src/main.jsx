@@ -9,6 +9,7 @@ import fluxoTransporteHospitalar from './assets/fluxo_de_transporte_hospitalar.p
 import './styles.css'
 import './styles/loading-spinner-v37.css'
 import './styles/loading-premium.css'
+import './styles/login-premium.css'
 import './styles/calls-page-premium.css'
 import './styles/call-card-premium.css'
 import './styles/new-call-premium.css'
@@ -355,22 +356,10 @@ function Login({ onLogged }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [pointerPosition, setPointerPosition] = useState({ x: 50, y: 50 })
   const [error, setError] = useState('')
-  const recoverySubject = encodeURIComponent('Recuperação de senha - MoverCare')
-  const recoveryBody = encodeURIComponent('Olá, preciso de ajuda para recuperar meu acesso ao MoverCare.')
+  const recoverySubject = encodeURIComponent('Recuperacao de senha - MoverCare')
+  const recoveryBody = encodeURIComponent('Ola, preciso de ajuda para recuperar meu acesso ao MoverCare.')
   const recoveryHref = `mailto:${PASSWORD_RECOVERY_EMAIL}?subject=${recoverySubject}&body=${recoveryBody}`
-
-  function handlePointerMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = Math.round(((event.clientX - rect.left) / rect.width) * 100)
-    const y = Math.round(((event.clientY - rect.top) / rect.height) * 100)
-
-    setPointerPosition({
-      x: Math.min(100, Math.max(0, x)),
-      y: Math.min(100, Math.max(0, y))
-    })
-  }
 
   async function handleLogin(e) {
     e.preventDefault()
@@ -390,98 +379,121 @@ function Login({ onLogged }) {
   }
 
   return (
-    <div
-      className="login-page interactive-login-bg"
-      onPointerMove={handlePointerMove}
-      style={{
-        '--mouse-x': `${pointerPosition.x}%`,
-        '--mouse-y': `${pointerPosition.y}%`
-      }}
-    >
-      <header className="login-header">
-        <BrandLogo />
-        <div className="login-help">
-          <span>Precisa de ajuda?</span>
-          <button type="button" className="theme-dot">☀</button>
-        </div>
-      </header>
+    <div className="mc-login">
+      <div className="mc-login-container">
+        <aside className="mc-login-aside">
+          <div className="mc-login-aside-content">
+            <BrandLogo />
 
-      <main className="login-main">
-        <section className="login-hero">
-          <span className="trust-pill">Seguro • Confiável • Eficiente</span>
-          <h1>Gestão inteligente do transporte intra-hospitalar</h1>
-          <p>Organize, acompanhe e otimize o transporte de pacientes, equipamentos e materiais com segurança e eficiência.</p>
-
-          <div className="hospital-illustration flow-illustration option-three">
-            <img
-              src={fluxoTransporteHospitalar}
-              alt="Fluxo do transporte hospitalar: origem, transporte, elevador, leito e destino"
-            />
-          </div>
-
-          <div className="feature-list">
-            <div>
-              <span className="line-icon">□</span>
-              <strong>Segurança</strong>
-              <small>Processos padronizados e rastreáveis para reduzir riscos e aumentar a segurança.</small>
+            <div className="mc-login-hero">
+              <h1>Transporte hospitalar com precisao</h1>
+              <p>Gerencie chamados, equipes e indicadores operacionais em uma unica plataforma integrada.</p>
             </div>
-            <div>
-              <span className="line-icon">◷</span>
-              <strong>Agilidade</strong>
-              <small>Fluxos inteligentes para agilizar chamados, deslocamentos e atendimentos.</small>
+
+            <div className="mc-login-features">
+              <div className="mc-login-feature">
+                <div className="mc-login-feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Seguranca</strong>
+                  <span>Processos padronizados e rastreaveis</span>
+                </div>
+              </div>
+
+              <div className="mc-login-feature">
+                <div className="mc-login-feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Agilidade</strong>
+                  <span>Fluxos inteligentes para operacoes rapidas</span>
+                </div>
+              </div>
+
+              <div className="mc-login-feature">
+                <div className="mc-login-feature-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Tempo real</strong>
+                  <span>Indicadores e status em tempo real</span>
+                </div>
+              </div>
             </div>
-            <div>
-              <span className="line-icon">▥</span>
-              <strong>Visão</strong>
-              <small>Indicadores em tempo real para acompanhar desempenho e tomar decisões rápidas.</small>
+          </div>
+
+          <div className="mc-login-aside-footer">
+            <span>MoverCare</span>
+            <span>2024</span>
+          </div>
+        </aside>
+
+        <main className="mc-login-main">
+          <div className="mc-login-form-wrapper">
+            <div className="mc-login-form-header">
+              <h2>Bem-vindo</h2>
+              <p>Entre com suas credenciais para acessar o painel</p>
+            </div>
+
+            <form className="mc-login-form" onSubmit={handleLogin}>
+              <div className="mc-login-field">
+                <label className="mc-login-label">E-mail</label>
+                <input
+                  className="mc-login-input"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  type="email"
+                  placeholder="seu@email.com"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              <div className="mc-login-field">
+                <label className="mc-login-label">Senha</label>
+                <input
+                  className="mc-login-input"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  type="password"
+                  placeholder="Sua senha"
+                  autoComplete="current-password"
+                  required
+                />
+              </div>
+
+              <div className="mc-login-options">
+                <label className="mc-login-checkbox">
+                  <input type="checkbox" defaultChecked />
+                  <span>Lembrar de mim</span>
+                </label>
+                <a href={recoveryHref} className="mc-login-forgot">Esqueci minha senha</a>
+              </div>
+
+              {error && <div className="mc-login-error">{error}</div>}
+
+              <button type="submit" className="mc-login-submit" disabled={loading}>
+                {loading ? 'Entrando...' : 'Entrar'}
+              </button>
+            </form>
+
+            <div className="mc-login-footer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>Ambiente protegido para uso interno</span>
             </div>
           </div>
-        </section>
-
-        <form className="login-card" onSubmit={handleLogin}>
-          <div className="coordinator-login-badge">
-            <span>Portal do Coordenador</span>
-          </div>
-
-          <h2>Gestão de <span>Coordenação</span></h2>
-          <p>Acesse o painel do coordenador para acompanhar chamados, equipes e indicadores em tempo real.</p>
-
-          <label>Usuário ou e-mail</label>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="text" placeholder="Digite seu usuário ou e-mail" required />
-
-          <label>Senha</label>
-          <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Digite sua senha" required />
-
-          <div className="login-options">
-            <label>
-              <input type="checkbox" defaultChecked />
-              Lembrar de mim
-            </label>
-            <a href={recoveryHref}>Esqueci minha senha</a>
-          </div>
-
-          {error && <div className="login-error-soft">{error}</div>}
-
-          <button disabled={loading}>
-            {loading ? 'Entrando...' : 'Entrar'}
-          </button>
-
-          <div className="access-as">
-            <span />
-            <p>Acessar como</p>
-            <span />
-          </div>
-
-          <div className="role-grid">
-            <div><b>Enfermeira</b><small>Acesso rápido</small></div>
-            <div><b>Maqueiro</b><small>Acesso rápido</small></div>
-            <div><b>Coordenador</b><small>Acesso rápido</small></div>
-            <div><b>Administrador</b><small>Acesso rápido</small></div>
-          </div>
-
-          <small className="secure-note">Seus dados estão protegidos com criptografia de ponta a ponta.</small>
-        </form>
-      </main>
+        </main>
+      </div>
     </div>
   )
 }

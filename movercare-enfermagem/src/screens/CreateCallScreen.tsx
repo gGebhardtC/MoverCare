@@ -584,7 +584,7 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
         {`
           .mc-create-screen {
             --mc-create-bg: linear-gradient(135deg, #f7fbff 0%, #eef8ff 52%, #f4fffd 100%);
-            --mc-create-title: #062b58;
+            --mc-create-title: #0A2649;
             --mc-create-text: #0f172a;
             --mc-create-muted: #64748b;
             --mc-create-soft: rgba(255, 255, 255, 0.84);
@@ -592,11 +592,11 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
             --mc-create-input: #ffffff;
             --mc-create-border: rgba(148, 163, 184, 0.28);
             --mc-create-accent-border: rgba(20, 201, 204, 0.26);
-            --mc-create-accent: #14c9cc;
+            --mc-create-accent: #01A8C6;
             --mc-create-blue: #0077d9;
             --mc-create-shadow: 0 26px 70px rgba(6, 43, 88, 0.12);
             --mc-create-soft-shadow: 0 14px 36px rgba(6, 43, 88, 0.07);
-            --mc-create-button: linear-gradient(135deg, #062b58, #0077d9, #14c9cc);
+            --mc-create-button: linear-gradient(135deg, #0A2649, #0077d9, #01A8C6);
             --mc-create-error-bg: #fef2f2;
             --mc-create-error-text: #b91c1c;
             --mc-create-error-border: rgba(220, 38, 38, 0.18);
@@ -613,7 +613,7 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
           .dark .mc-create-screen,
           .movercare-dark .mc-create-screen,
           .mover-login-page--dark .mc-create-screen {
-            --mc-create-bg: linear-gradient(135deg, #020617 0%, #06162b 48%, #062b58 100%);
+            --mc-create-bg: linear-gradient(135deg, #020617 0%, #06162b 48%, #0A2649 100%);
             --mc-create-title: #f8fbff;
             --mc-create-text: #e5f5ff;
             --mc-create-muted: #a8bdd4;
@@ -622,11 +622,11 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
             --mc-create-input: rgba(4, 16, 32, 0.88);
             --mc-create-border: rgba(148, 163, 184, 0.2);
             --mc-create-accent-border: rgba(34, 211, 238, 0.24);
-            --mc-create-accent: #22d3ee;
+            --mc-create-accent: #01A8C6;
             --mc-create-blue: #38bdf8;
             --mc-create-shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
             --mc-create-soft-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-            --mc-create-button: linear-gradient(135deg, #0f766e, #0284c7, #22d3ee);
+            --mc-create-button: linear-gradient(135deg, #0f766e, #0284c7, #01A8C6);
             --mc-create-error-bg: rgba(127, 29, 29, 0.22);
             --mc-create-error-text: #fecaca;
             --mc-create-error-border: rgba(248, 113, 113, 0.25);
@@ -650,7 +650,7 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
             position: absolute;
             inset: 0 0 auto;
             height: 7px;
-            background: linear-gradient(90deg, #062b58, #0077d9, #14c9cc);
+            background: linear-gradient(90deg, #0A2649, #0077d9, #01A8C6);
           }
 
           .mc-create-header {
@@ -1140,11 +1140,11 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
             position: absolute;
             inset: 0 0 auto;
             height: 8px;
-            background: linear-gradient(90deg, #062b58, #0077d9, #14c9cc);
+            background: linear-gradient(90deg, #0A2649, #0077d9, #01A8C6);
           }
 
           .mc-confirm-modal::before {
-            background: linear-gradient(90deg, #062b58, #14c9cc, #16a34a);
+            background: linear-gradient(90deg, #0A2649, #01A8C6, #16a34a);
           }
 
           .mc-modal-close {
@@ -1205,7 +1205,7 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
             z-index: 1;
             width: 82px;
             height: 82px;
-            background: linear-gradient(135deg, #0077d9, #14c9cc);
+            background: linear-gradient(135deg, #0077d9, #01A8C6);
             color: white;
             box-shadow: 0 16px 36px rgba(0, 119, 217, 0.26);
             animation: mcCheckPop 0.42s cubic-bezier(0.2, 0.9, 0.2, 1.25) 0.12s both;
@@ -1388,14 +1388,14 @@ export function CreateCallScreen({ sectors, onCreated }: CreateCallScreenProps) 
 
           .mc-primary-action {
             border: 0;
-            background: linear-gradient(135deg, #062b58, #0077d9, #14c9cc);
+            background: linear-gradient(135deg, #0A2649, #0077d9, #01A8C6);
             color: white;
           }
 
           .mc-secondary-action {
             border: 1px solid #dcecef;
             background: #f8fbff;
-            color: #062b58;
+            color: #0A2649;
           }
 
           .mc-primary-action:hover:not(:disabled),

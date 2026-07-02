@@ -1,0 +1,332 @@
+/* ─── LOGIN PREMIUM - MINIMALIST UI ─────────────────────────────────── */
+/* Estilo editorial limpo com tipografia forte e espacamento generoso */
+
+/* ─── LAYOUT ────────────────────────────────────────────────────────── */
+.mc-login {
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+.mc-login-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ─── ASIDE (LEFT PANEL) ────────────────────────────────────────────── */
+.mc-login-aside {
+  background: #0a2649;
+  color: #ffffff;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-login-aside::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(1,168,198,0.15), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0,184,217,0.1), transparent 50%);
+  pointer-events: none;
+}
+
+.mc-login-aside-content {
+  position: relative;
+  z-index: 1;
+}
+
+.mc-login-aside .brand-logo {
+  margin-bottom: 64px;
+}
+
+.mc-login-aside .brand-logo-text {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.mc-login-aside .brand-logo-text em {
+  color: #01a8c6;
+}
+
+.mc-login-hero {
+  margin-bottom: 48px;
+}
+
+.mc-login-hero h1 {
+  margin: 0 0 16px;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mc-login-hero p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  max-width: 400px;
+}
+
+/* ─── FEATURES ──────────────────────────────────────────────────────── */
+.mc-login-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mc-login-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mc-login-feature-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  flex-shrink: 0;
+  color: #01a8c6;
+}
+
+.mc-login-feature strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.mc-login-feature span {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.4;
+}
+
+/* ─── ASIDE FOOTER ──────────────────────────────────────────────────── */
+.mc-login-aside-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── MAIN (RIGHT PANEL) ────────────────────────────────────────────── */
+.mc-login-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: #fafafa;
+}
+
+.mc-login-form-wrapper {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ─── FORM HEADER ───────────────────────────────────────────────────── */
+.mc-login-form-header {
+  margin-bottom: 40px;
+}
+
+.mc-login-form-header h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.02em;
+}
+
+.mc-login-form-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #787774;
+}
+
+/* ─── FORM ──────────────────────────────────────────────────────────── */
+.mc-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mc-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mc-login-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+.mc-login-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  transition: all 0.2s ease;
+}
+
+.mc-login-input:focus {
+  outline: none;
+  border-color: #01a8c6;
+  box-shadow: 0 0 0 3px rgba(1,168,198,0.08);
+}
+
+.mc-login-input::placeholder {
+  color: #a0a0a0;
+}
+
+/* ─── OPTIONS ───────────────────────────────────────────────────────── */
+.mc-login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mc-login-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #787774;
+  cursor: pointer;
+}
+
+.mc-login-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #01a8c6;
+  cursor: pointer;
+}
+
+.mc-login-forgot {
+  font-size: 13px;
+  color: #01a8c6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.mc-login-forgot:hover {
+  color: #0095b0;
+}
+
+/* ─── ERROR ─────────────────────────────────────────────────────────── */
+.mc-login-error {
+  padding: 12px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #991b1b;
+}
+
+/* ─── SUBMIT BUTTON ─────────────────────────────────────────────────── */
+.mc-login-submit {
+  width: 100%;
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Outfit', system-ui, sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.mc-login-submit:hover:not(:disabled) {
+  background: #333333;
+}
+
+.mc-login-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.mc-login-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── FOOTER ────────────────────────────────────────────────────────── */
+.mc-login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 32px;
+  font-size: 12px;
+  color: #a0a0a0;
+}
+
+.mc-login-footer svg {
+  color: #01a8c6;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .mc-login-container {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-login-aside {
+    display: none;
+  }
+
+  .mc-login-main {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mc-login-main {
+    padding: 24px 16px;
+  }
+
+  .mc-login-form-header h2 {
+    font-size: 24px;
+  }
+
+  .mc-login-input {
+    height: 44px;
+  }
+
+  .mc-login-submit {
+    height: 44px;
+  }
+}
