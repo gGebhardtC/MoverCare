@@ -1,0 +1,520 @@
+/*
+ * MoverCare — Spacing & Visual System
+ * Referência: movercare-landing/src/index.css
+ *
+ * REGRAS:
+ *  - Sem seletores universais (* {}), sem label/button sem classe
+ *  - overflow: hidden apenas em .table-panel e wrappers de scroll
+ *  - !important somente onde v11 usa !important no mesmo seletor
+ *  - Escala de espaçamento: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40px
+ */
+
+/* ─── FONT ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.bunny.net/css?family=dm-serif-display:400,400i&display=swap');
+
+/* ─── TOKENS — espelha a landing page ──────────────────────────────── */
+:root {
+  /* Palette */
+  --mc-bg:         #F1F9FB;
+  --mc-surface:    #FFFFFF;
+  --mc-navy:       #0A2649;
+  --mc-cyan:       #01A8C6;
+  --mc-cyan-h:     #0095B0;
+  --mc-glow:       rgba(1,168,198,0.1);
+  --mc-border:     #E2E8F0;
+  --mc-soft:       #4A6B84;   /* WCAG AA: 4.6:1 em branco */
+  --mc-muted:      #8FA8B8;   /* usar só em texto decorativo/meta */
+
+  /* Radii — alinhados com landing (--radius: 1rem, --radius-lg: 1.5rem) */
+  --mc-r-xs:   6px;
+  --mc-r-sm:   8px;
+  --mc-r-md:   12px;
+  --mc-r-lg:   16px;   /* landing --radius */
+  --mc-r-xl:   20px;   /* adaptado para cards de app */
+  --mc-r-pill: 9999px;
+
+  /* Shadows — tintadas em navy (landing usa rgba(10,38,73,...)) */
+  --mc-shadow-xs: 0 1px 3px rgba(10,38,73,0.04);
+  --mc-shadow-sm: 0 2px 12px rgba(10,38,73,0.06);
+  --mc-shadow-md: 0 6px 28px rgba(10,38,73,0.09);
+
+  /* Spacing scale — mesmo ritmo da landing */
+  --mc-gap-xs:  8px;
+  --mc-gap-sm:  12px;
+  --mc-gap-md:  16px;
+  --mc-gap-lg:  24px;
+  --mc-gap-xl:  32px;
+
+  /* Padding de página — landing usa 2.5rem, adaptado para dashboard */
+  --mc-page-x:  28px;
+  --mc-page-y:  32px;
+
+  /* Motion */
+  --mc-ease:    cubic-bezier(0.32, 0.72, 0, 1);
+  --mc-dur:     0.2s;
+}
+
+/* ─── BASE ──────────────────────────────────────────────────────────── */
+body {
+  background: var(--mc-bg) !important;
+  color: var(--mc-navy) !important;
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+::selection { background: rgba(1,168,198,0.15); color: var(--mc-navy); }
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--mc-bg); }
+::-webkit-scrollbar-thumb { background: var(--mc-border); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mc-cyan); }
+
+/* ─── SHELL ─────────────────────────────────────────────────────────── */
+.app-shell {
+  background: var(--mc-bg) !important;
+  min-height: 100dvh !important;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────────────── */
+.sidebar {
+  background: var(--mc-surface) !important;
+  border-right: 1px solid var(--mc-border) !important;
+  padding: var(--mc-gap-lg) var(--mc-gap-md) var(--mc-gap-md) !important;
+}
+
+.sidebar-nav {
+  gap: var(--mc-gap-xs) !important;
+}
+
+/* Nav button - não usa pill, usa md radius para UI de app */
+.sidebar-nav button {
+  border-radius: var(--mc-r-md) !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--mc-soft) !important;
+  background: transparent !important;
+  border-left: 3px solid transparent !important;
+  padding-left: 11px !important;
+  transition: background var(--mc-dur) var(--mc-ease),
+              color var(--mc-dur) var(--mc-ease) !important;
+}
+.sidebar-nav button:hover {
+  background: var(--mc-glow) !important;
+  color: var(--mc-navy) !important;
+  border-left-color: rgba(1,168,198,0.35) !important;
+}
+.sidebar-nav button.active {
+  background: rgba(1,168,198,0.1) !important;
+  color: var(--mc-navy) !important;
+  font-weight: 700 !important;
+  border-left-color: var(--mc-cyan) !important;
+}
+
+.sidebar-bottom {
+  border-radius: var(--mc-r-xl) !important;
+  border: 1px solid rgba(1,168,198,0.2) !important;
+  background: rgba(197,238,243,0.15) !important;
+  margin-top: var(--mc-gap-md) !important;
+  padding: var(--mc-gap-md) !important;
+}
+
+/* ─── CONTENT HEADER ────────────────────────────────────────────────── */
+.content-header {
+  background: var(--mc-surface) !important;
+  border-bottom: 1px solid var(--mc-border) !important;
+  padding: 16px var(--mc-page-x) !important;
+  min-height: 68px !important;
+  box-shadow: 0 1px 0 var(--mc-border) !important;
+}
+
+.content-header h1 {
+  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--mc-navy) !important;
+  margin: 0 !important;
+}
+
+.content-header p {
+  font-size: 13px !important;
+  color: var(--mc-soft) !important;
+  margin: 3px 0 0 !important;
+}
+
+/* ─── PÁGINA — padding harmônico da landing ─────────────────────────── */
+.page {
+  padding: var(--mc-page-y) var(--mc-page-x) 32px !important;
+}
+
+/* Respiro entre o header e os KPIs */
+.metrics-row {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+  gap: var(--mc-gap-md) !important;
+  margin-top: 4px !important;
+  margin-bottom: var(--mc-gap-lg) !important;
+}
+
+/* Dashboard: metrics-row direto abaixo do content-header, sem wrapper .page */
+.content > .metrics-row {
+  padding: 28px var(--mc-page-x) 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Todos os blocos diretos do content abaixo do header — padding horizontal harmônico */
+.content > *:not(.content-header):not(.page) {
+  padding-left: var(--mc-page-x) !important;
+  padding-right: var(--mc-page-x) !important;
+}
+
+/* .page já tem seu próprio padding — não duplicar */
+.content > .page {
+  padding-left: var(--mc-page-x) !important;
+  padding-right: var(--mc-page-x) !important;
+}
+
+/* Base do card — limpo, sem ícone-box */
+.metric-card {
+  border-radius: var(--mc-r-xl) !important;
+  padding: 22px 20px 18px !important;
+  min-height: 108px !important;
+  background: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform var(--mc-dur) var(--mc-ease),
+              box-shadow var(--mc-dur) var(--mc-ease) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+}
+
+/* Esconde o ícone-box (círculo/quadrado) — elemento permanece no DOM p/ :has() */
+.metric-icon {
+  display: none !important;
+}
+
+/* Accent line — desabilitado (barra removida a pedido) */
+.metric-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* ── Tones — background tint sutil por tom ──────────────────────────── */
+/* teal (padrão / brand cyan) */
+.metric-card:has(.metric-icon.teal)::before,
+.metric-card:has(.metric-icon.info)::before {
+  background: linear-gradient(90deg, #01A8C6, #00b8d9) !important;
+}
+.metric-card:has(.metric-icon.teal),
+.metric-card:has(.metric-icon.info) {
+  background: rgba(1,168,198,0.04) !important;
+}
+
+/* blue */
+.metric-card:has(.metric-icon.blue)::before {
+  background: linear-gradient(90deg, #3B82F6, #60A5FA) !important;
+}
+.metric-card:has(.metric-icon.blue) {
+  background: rgba(59,130,246,0.04) !important;
+}
+
+/* amber / warn */
+.metric-card:has(.metric-icon.amber)::before,
+.metric-card:has(.metric-icon.warn)::before {
+  background: linear-gradient(90deg, #F59E0B, #FBB24F) !important;
+}
+.metric-card:has(.metric-icon.amber),
+.metric-card:has(.metric-icon.warn) {
+  background: rgba(245,158,11,0.04) !important;
+}
+
+/* red */
+.metric-card:has(.metric-icon.red)::before {
+  background: linear-gradient(90deg, #EF4444, #F87171) !important;
+}
+.metric-card:has(.metric-icon.red) {
+  background: rgba(239,68,68,0.04) !important;
+}
+
+/* ok / green */
+.metric-card:has(.metric-icon.ok)::before {
+  background: linear-gradient(90deg, #10B981, #34D399) !important;
+}
+.metric-card:has(.metric-icon.ok) {
+  background: rgba(16,185,129,0.04) !important;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--mc-shadow-md) !important;
+}
+
+/* Label — uppercase muted */
+.metric-card > span {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  color: var(--mc-muted) !important;
+  margin-top: 0 !important;
+  order: 1 !important;
+}
+
+/* Número principal — DM Serif Display */
+.metric-card strong {
+  display: block !important;
+  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 32px !important;
+  letter-spacing: -0.03em !important;
+  color: var(--mc-navy) !important;
+  line-height: 1 !important;
+  margin: 8px 0 2px !important;
+  font-variant-numeric: tabular-nums !important;
+  order: 2 !important;
+}
+
+/* Sub-texto */
+.metric-card small {
+  display: block !important;
+  font-size: 12px !important;
+  color: var(--mc-soft) !important;
+  order: 3 !important;
+}
+
+.metric-icon {
+  display: none !important;
+}
+
+/* ─── PANELS / CARDS ────────────────────────────────────────────────── */
+.panel {
+  background: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border) !important;
+  border-radius: var(--mc-r-xl) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+  /* SEM overflow:hidden — não clipar dropdowns */
+}
+
+.table-panel {
+  overflow: hidden !important;  /* só aqui, para controle de scroll horizontal */
+}
+
+.panel-title-row {
+  padding: 20px var(--mc-gap-lg) 14px !important;
+  border-bottom: 1px solid var(--mc-border) !important;
+  gap: var(--mc-gap-md) !important;
+}
+
+.panel-title-row h2 {
+  font-family: 'DM Serif Display', Georgia, serif !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--mc-navy) !important;
+  margin: 0 !important;
+}
+
+.count-badge {
+  background: var(--mc-glow) !important;
+  color: var(--mc-cyan) !important;
+  border-radius: var(--mc-r-pill) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 8px !important;
+}
+
+/* ─── DASHBOARD GRID ────────────────────────────────────────────────── */
+.dashboard-grid {
+  gap: var(--mc-gap-lg) !important;
+}
+
+.right-column {
+  gap: var(--mc-gap-lg) !important;
+}
+
+/* ─── TABELA ─────────────────────────────────────────────────────────── */
+.data-head {
+  background: var(--mc-bg) !important;
+  padding: 10px var(--mc-gap-lg) !important;
+  border-top: 1px solid var(--mc-border) !important;
+  border-bottom: 1px solid var(--mc-border) !important;
+  color: var(--mc-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.data-row {
+  padding: 13px var(--mc-gap-lg) !important;
+  border-bottom: 1px solid var(--mc-border) !important;
+  color: var(--mc-soft) !important;
+  transition: background var(--mc-dur) var(--mc-ease) !important;
+}
+.data-row:hover { background: rgba(197,238,243,0.1) !important; }
+.data-row:last-child { border-bottom: none !important; }
+.data-row strong { color: var(--mc-cyan) !important; }
+
+/* ─── STATUS PILLS ──────────────────────────────────────────────────── */
+.status-pill,
+.soft-pill {
+  border-radius: var(--mc-r-pill) !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+
+/* Cores com contraste WCAG AA garantido */
+.status-pill.ok,   .success-soft { color: #065F46 !important; background: #D1FAE5 !important; }
+.status-pill.info               { color: #0A2649 !important; background: rgba(1,168,198,0.12) !important; }
+.status-pill.warn, .warning-soft { color: #78350F !important; background: #FEF3C7 !important; }
+.status-pill.muted,.neutral-soft { color: var(--mc-soft) !important; background: rgba(10,38,73,0.06) !important; }
+.danger-soft                     { color: #7F1D1D !important; background: #FEE2E2 !important; }
+
+/* ─── BOTÕES PRIMÁRIOS (apenas .btn-primary, não todos os buttons) ─── */
+.btn-primary,
+button[type="submit"]:not(.light-button):not(.filter-button) {
+  border-radius: var(--mc-r-pill) !important;
+  background: var(--mc-cyan) !important;
+  color: #FFFFFF !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(1,168,198,0.28) !important;
+  transition: transform var(--mc-dur) var(--mc-ease),
+              box-shadow var(--mc-dur) var(--mc-ease),
+              background var(--mc-dur) var(--mc-ease) !important;
+  border: none !important;
+}
+.btn-primary:hover,
+button[type="submit"]:not(.light-button):not(.filter-button):hover {
+  background: var(--mc-cyan-h) !important;
+  box-shadow: 0 8px 24px rgba(1,168,198,0.38) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Botão light/ghost — secondary style */
+.light-button,
+.filter-button {
+  border-radius: var(--mc-r-pill) !important;
+  background: var(--mc-surface) !important;
+  color: var(--mc-navy) !important;
+  border: 1.5px solid var(--mc-border) !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  transition: border-color var(--mc-dur) var(--mc-ease),
+              background var(--mc-dur) var(--mc-ease) !important;
+  box-shadow: none !important;
+}
+.light-button:hover,
+.filter-button:hover {
+  border-color: rgba(1,168,198,0.4) !important;
+  background: var(--mc-glow) !important;
+}
+
+/* Inputs */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: var(--mc-r-sm) !important;
+  border: 1.5px solid var(--mc-border) !important;
+  background: var(--mc-surface) !important;
+  color: var(--mc-navy) !important;
+  transition: border-color var(--mc-dur) var(--mc-ease) !important;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--mc-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(1,168,198,0.12) !important;
+  outline: none !important;
+}
+
+/* ─── QUICK ACTION CARDS ────────────────────────────────────────────── */
+.quick-card-row {
+  gap: var(--mc-gap-md) !important;
+  margin-top: var(--mc-gap-lg) !important;
+}
+
+.quick-card-row button {
+  border-radius: var(--mc-r-lg) !important;
+  background: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border) !important;
+  color: var(--mc-navy) !important;
+  padding: 16px 20px !important;
+  min-height: 70px !important;
+  box-shadow: var(--mc-shadow-xs) !important;
+  transition: border-color var(--mc-dur) var(--mc-ease),
+              box-shadow var(--mc-dur) var(--mc-ease) !important;
+}
+.quick-card-row button:hover {
+  border-color: rgba(1,168,198,0.3) !important;
+  box-shadow: var(--mc-shadow-sm) !important;
+}
+
+/* ─── AVATARES ──────────────────────────────────────────────────────── */
+.user-avatar,
+.mini-avatar,
+.avatar {
+  border-radius: var(--mc-r-pill) !important;
+  background: var(--mc-glow) !important;
+  color: var(--mc-cyan) !important;
+  border: 1.5px solid rgba(1,168,198,0.2) !important;
+}
+
+/* ─── TABLE FOOTER ───────────────────────────────────────────────────── */
+.table-footer {
+  padding: 14px var(--mc-gap-lg) !important;
+  color: var(--mc-soft) !important;
+}
+
+.full-link,
+.table-footer button {
+  color: var(--mc-cyan) !important;
+  border-color: rgba(1,168,198,0.25) !important;
+}
+
+/* ─── MAPA DE SETORES ───────────────────────────────────────────────── */
+.sector-map {
+  border-radius: var(--mc-r-lg) !important;
+  background:
+    linear-gradient(90deg, rgba(1,168,198,0.05) 1px, transparent 1px),
+    linear-gradient(rgba(1,168,198,0.05) 1px, transparent 1px),
+    var(--mc-bg) !important;
+  background-size: 32px 32px !important;
+  border: 1px solid var(--mc-border) !important;
+}
+
+.sector-map div {
+  border-radius: var(--mc-r-sm) !important;
+  border: 1px solid var(--mc-border) !important;
+  background: var(--mc-surface) !important;
+  color: var(--mc-cyan) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--mc-shadow-xs) !important;
+}
+
+/* ─── FOCUS RING ─────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--mc-cyan) !important;
+  outline-offset: 2px !important;
+}
+
+/* ─── REDUCED MOTION ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .metric-card,
+  .metric-card:hover,
+  .light-button,
+  .filter-button,
+  .btn-primary,
+  .quick-card-row button { transition: none !important; transform: none !important; }
+}

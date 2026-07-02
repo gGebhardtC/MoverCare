@@ -1,0 +1,42 @@
+FOTOS PARA O SITE MOVERCARE
+============================
+
+Coloque as imagens aqui e atualize as URLs no arquivo:
+  src/App.jsx
+
+LISTA DE IMAGENS NECESSÁRIAS
+------------------------------
+
+HERO
+  hero.jpg                  900 x 1100 px   Corredor/ambiente hospitalar (retrato)
+
+BENTO (FUNCIONALIDADES)
+  titulo-inline.jpg          300 x 120 px   Equipe de enfermagem (aparece dentro do título)
+  card-enfermagem.jpg       1000 x 480 px   Posto de enfermagem / tela de chamados
+  card-qrcode.jpg            600 x 400 px   Leitura de QR Code em setor hospitalar
+  card-mapa.jpg              600 x 400 px   Corredor ou mapa de hospital
+
+COMO FUNCIONA (5 passos)
+  passo-01.jpg               900 x 540 px   Enfermeira abrindo chamado no tablet/computador
+  passo-02.jpg               900 x 540 px   Sistema / tela designando maqueiro
+  passo-03.jpg               900 x 540 px   Maqueiro com celular aceitando chamado
+  passo-04.jpg               900 x 540 px   Pessoa escaneando QR Code
+  passo-05.jpg               900 x 540 px   Coordenador visualizando dashboard
+
+DEPOIMENTOS (avatares 1:1, quadrado)
+  avatar-camila.jpg          200 x 200 px   Foto da Dra. Camila Torres
+  avatar-fernando.jpg        200 x 200 px   Foto do Fernando Luz
+  avatar-ana.jpg             200 x 200 px   Foto da Ana Paula Reis
+
+
+COMO USAR NO CÓDIGO
+--------------------
+Substitua as URLs do picsum.photos em src/App.jsx pelas locais:
+
+  src="https://picsum.photos/..."
+  →  src="/fotos/hero.jpg"
+
+  backgroundImage: 'url(https://picsum.photos/...)'
+  →  backgroundImage: 'url(/fotos/card-enfermagem.jpg)'
+
+Todas as imagens em public/ ficam disponíveis na raiz do site (sem import).

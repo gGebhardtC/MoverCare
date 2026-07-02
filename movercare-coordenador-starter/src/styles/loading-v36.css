@@ -29,7 +29,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 8px;
-  background: linear-gradient(90deg, #00898b, #20c7c9, #55d6a7);
+  background: linear-gradient(90deg, #01A8C6, #20c7c9, #55d6a7);
 }
 
 .loading-brand {
@@ -78,7 +78,7 @@
 .loading-card p {
   margin: 12px auto 22px;
   max-width: 460px;
-  color: #667085;
+  color: #8FA8B8;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -96,7 +96,7 @@
   inset: 0 auto 0 0;
   width: 42%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #00898b, #20c7c9, #55d6a7);
+  background: linear-gradient(90deg, #01A8C6, #20c7c9, #55d6a7);
   animation: loadingMove 1.25s ease-in-out infinite;
 }
 

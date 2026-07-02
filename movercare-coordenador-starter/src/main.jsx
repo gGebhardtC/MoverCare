@@ -11,6 +11,7 @@ import './styles/loading-spinner-v37.css'
 import './styles/logout-v35.css'
 import './styles/profile-page-v27.css'
 import './styles/sector-map-v40.css'
+import './styles/brand-design-system.css'
 import {
   AlertTriangle,
   BarChart3,

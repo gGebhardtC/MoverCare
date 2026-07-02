@@ -3,15 +3,15 @@
    Resolve tela desconfigurada, excesso de espaço e cards/tabelas grandes.
 */
 
-/* Escala geral */
+/* Escala geral — alinhada com landing page */
 :root {
-  --coord-sidebar: 232px;
-  --coord-page-x: 22px;
-  --coord-page-y: 20px;
-  --coord-radius: 12px;
-  --coord-border: #e5edf3;
-  --coord-teal: #00898b;
-  --coord-muted: #64748b;
+  --coord-sidebar: 240px;
+  --coord-page-x: 28px;  /* landing usa 2.5rem = 40px, adaptado para app */
+  --coord-page-y: 24px;
+  --coord-radius: 16px;  /* landing --radius = 1rem */
+  --coord-border: #E2E8F0;
+  --coord-teal: #01A8C6;
+  --coord-muted: #8FA8B8;
 }
 
 /* Estrutura principal */
@@ -153,37 +153,38 @@
 }
 
 .metric-card {
-  min-height: 102px !important;
-  padding: 16px !important;
+  min-height: 108px !important;
+  padding: 22px 20px 18px !important;
   border-radius: var(--coord-radius) !important;
 }
 
 .metric-card span {
-  font-size: 12px !important;
-  margin-top: 2px !important;
+  font-size: 11px !important;
+  margin-top: 0 !important;
 }
 
 .metric-card strong {
-  font-size: 27px !important;
-  margin-top: 14px !important;
-  letter-spacing: -0.04em !important;
+  font-size: 32px !important;
+  margin-top: 8px !important;
+  letter-spacing: -0.03em !important;
 }
 
 .metric-card small {
   font-size: 12px !important;
 }
 
+/* ícone-box oculto pelo brand-design-system — reset de position */
 .metric-icon {
-  width: 36px !important;
-  height: 36px !important;
-  top: 14px !important;
-  right: 14px !important;
+  display: none !important;
+  position: static !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 /* Dashboard */
 .dashboard-grid {
   grid-template-columns: minmax(0, 1fr) 360px !important;
-  gap: 16px !important;
+  gap: 20px !important;
   align-items: start !important;
 }
 
@@ -192,8 +193,8 @@
 }
 
 .panel-title-row {
-  padding: 16px 16px 12px !important;
-  gap: 12px !important;
+  padding: 20px 24px 14px !important;
+  gap: 14px !important;
 }
 
 .panel-title-row h2 {

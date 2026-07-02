@@ -6,17 +6,22 @@
   --coord-page-x: 24px;
   --coord-page-y: 22px;
   --coord-radius: 14px;
-  --coord-border: #e4edf3;
-  --coord-surface: #ffffff;
-  --coord-bg: #f6f9fb;
-  --coord-title: #101828;
-  --coord-text: #344054;
-  --coord-muted: #667085;
-  --coord-teal: #00898b;
-  --coord-blue: #0077d9;
+  /* Brand palette */
+  --coord-border:   #E2E8F0;
+  --coord-surface:  #ffffff;
+  --coord-bg:       #F1F9FB;
+  --coord-title:    #0A2649;
+  --coord-text:     #4A6B84;
+  --coord-muted:    #8FA8B8;
+  --coord-teal:     #01A8C6;
+  --coord-blue:     #01A8C6;
+  --coord-navy:     #0A2649;
+  --coord-cyan-glow:rgba(1,168,198,0.1);
 }
 
 body {
+  font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
   background: var(--coord-bg) !important;
 }
 
@@ -82,8 +87,8 @@ body {
 
 .sidebar-nav button.active,
 .sidebar-nav button:hover {
-  background: linear-gradient(135deg, rgba(0, 119, 217, 0.10), rgba(20, 201, 204, 0.12)) !important;
-  color: #062b58 !important;
+  background: linear-gradient(135deg, rgba(1,168,198,0.1), rgba(1,168,198,0.16)) !important;
+  color: #0A2649 !important;
 }
 
 .sidebar-bottom {
@@ -91,15 +96,15 @@ body {
   margin-top: 18px !important;
   padding: 16px !important;
   border-radius: 20px !important;
-  border: 1px solid rgba(0, 137, 139, 0.12) !important;
-  background: rgba(0, 137, 139, 0.06) !important;
+  border: 1px solid rgba(1,168,198,0.18) !important;
+  background: rgba(1,168,198,0.06) !important;
 }
 
 .sidebar-bottom strong {
   max-width: none !important;
   display: block !important;
   margin-bottom: 12px !important;
-  color: #062b58 !important;
+  color: #0A2649 !important;
 }
 
 .watermark-cross {
@@ -253,7 +258,7 @@ body {
 }
 
 .sla-call-head strong {
-  color: #062b58 !important;
+  color: #0A2649 !important;
   font-size: 16px !important;
 }
 
